@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mazak | مذاق</title>
-  <meta name="description" content="Mazak - منتجات طبيعية مختارة. عسل، طحينة، زيت زيتون.">
+  <meta name="description" content="Mazak - منتجات طبيعية مختارة. عسل، طحينة، زيت زيتون. اطلب الآن عبر واتساب.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,76 +12,207 @@
 </head>
 <body>
   <header class="hero">
-    <div class="container">
-      <p class="eyebrow">طبيعي • مختار بعناية</p>
-      <h1>Mazak</h1>
-      <p class="lead">منتجات طبيعية بطعم تثق فيه — عسل، طحينة، وزيت زيتون.</p>
-      <a class="btn" id="whatsappTop" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Mazak" target="_blank" rel="noopener">اطلب على واتساب</a>
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">طبيعي • مختار بعناية</p>
+        <h1>Mazak</h1>
+        <p class="lead">منتجات طبيعية بطعم تثق فيه — عسل، طحينة، وزيت زيتون.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#products">تصفح المنتجات</a>
+          <a class="btn btn-outline" href="#checkout">إتمام الطلب</a>
+        </div>
+      </div>
+      <div class="hero-note">
+        <p class="hero-note-title">طريقة الطلب</p>
+        <ol>
+          <li>أضف المنتجات للسلة</li>
+          <li>اكتب بياناتك والعنوان</li>
+          <li>حوّل مقدم 20% (اتصالات كاش)</li>
+          <li>ابعت الطلب على واتساب</li>
+        </ol>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="section container" id="products">
-      <div class="section-head">
-        <p class="eyebrow">المنتجات</p>
-        <h2>اختيارات Mazak</h2>
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">المنتجات</p>
+          <h2>اختيارات Mazak</h2>
+        </div>
+        <a class="cart-link" href="#checkout" aria-label="الذهاب للسلة">
+          السلة <span class="cart-count" id="cartCount">0</span>
+        </a>
       </div>
 
-      <div class="grid">
-        <article class="card">
+      <div class="grid" id="productsGrid">
+        <article class="card product-card" data-id="honey-1kg" data-name="عسل طبيعي" data-unit="1 كيلو" data-price="250">
           <div class="product-image placeholder">صورة المنتج</div>
           <div class="card-body">
             <h3>عسل طبيعي</h3>
             <p class="meta">الوزن: 1 كيلو</p>
-            <p class="price">السعر: 250 جنيه</p>
-            <a class="btn btn-small" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B3%D9%84%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%201%20%D9%83%D9%8A%D9%84%D9%88" target="_blank" rel="noopener">اطلب المنتج</a>
+            <p class="price">250 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية عسل طبيعي">
+                <button type="button" class="qty-btn" data-qty-minus="honey-1kg" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-honey-1kg" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="honey-1kg" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="honey-1kg">أضف للسلة</button>
+            </div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card product-card" data-id="tahini-1kg" data-name="طحينة" data-unit="1 كيلو" data-price="150">
           <div class="product-image placeholder">صورة المنتج</div>
           <div class="card-body">
             <h3>طحينة</h3>
             <p class="meta">الوزن: 1 كيلو</p>
-            <p class="price">السعر: 150 جنيه</p>
-            <a class="btn btn-small" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B7%D8%AD%D9%8A%D9%86%D8%A9%201%20%D9%83%D9%8A%D9%84%D9%88" target="_blank" rel="noopener">اطلب المنتج</a>
+            <p class="price">150 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية طحينة">
+                <button type="button" class="qty-btn" data-qty-minus="tahini-1kg" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-tahini-1kg" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="tahini-1kg" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="tahini-1kg">أضف للسلة</button>
+            </div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card product-card" data-id="olive-oil-1l" data-name="زيت زيتون" data-unit="1 لتر" data-price="500">
           <div class="product-image placeholder">صورة المنتج</div>
           <div class="card-body">
             <h3>زيت زيتون</h3>
-            <p class="meta">الوزن: 1 لتر</p>
-            <p class="price">السعر: 500 جنيه</p>
-            <a class="btn btn-small" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B2%D9%8A%D8%AA%20%D8%B2%D9%8A%D8%AA%D9%88%D9%86%201%20%D9%84%D8%AA%D8%B1" target="_blank" rel="noopener">اطلب المنتج</a>
+            <p class="meta">الحجم: 1 لتر</p>
+            <p class="price">500 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية زيت زيتون">
+                <button type="button" class="qty-btn" data-qty-minus="olive-oil-1l" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-olive-oil-1l" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="olive-oil-1l" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="olive-oil-1l">أضف للسلة</button>
+            </div>
           </div>
         </article>
       </div>
+      <p class="muted small-note" id="addFeedback" aria-live="polite"></p>
     </section>
 
-    <section class="section alt">
-      <div class="container about">
+    <section class="section alt" id="checkout">
+      <div class="container checkout-layout">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">السلة</p>
+            <h2>مراجعة الطلب</h2>
+          </div>
+
+          <div class="panel">
+            <div id="cartItems" class="cart-items">
+              <p class="muted" id="emptyCartMsg">السلة فارغة. أضف منتجات من الأعلى.</p>
+            </div>
+
+            <div class="summary">
+              <div class="summary-row">
+                <span>إجمالي المنتجات</span>
+                <strong id="subtotalValue">0 جنيه</strong>
+              </div>
+              <div class="summary-row delivery-row">
+                <label for="deliveryFee">التوصيل (أساسي 50 جنيه — وقد يزيد حسب المنطقة)</label>
+                <div class="delivery-input-wrap">
+                  <input type="number" id="deliveryFee" min="0" step="1" value="50" inputmode="numeric">
+                  <span>جنيه</span>
+                </div>
+              </div>
+              <div class="summary-row">
+                <span>الإجمالي</span>
+                <strong id="totalValue">0 جنيه</strong>
+              </div>
+              <div class="summary-row highlight">
+                <span>المقدم المطلوب (20%)</span>
+                <strong id="depositValue">0 جنيه</strong>
+              </div>
+              <div class="summary-row">
+                <span>المتبقي عند الاستلام</span>
+                <strong id="remainingValue">0 جنيه</strong>
+              </div>
+            </div>
+
+            <div class="payment-box">
+              <h3>تحويل المقدم (اتصالات كاش)</h3>
+              <p class="payment-number" dir="ltr">01128966708</p>
+              <p class="muted small-note">حوّل مقدم 20% على الرقم ده، وبعدين ابعت الطلب على واتساب. يمكنك إرفاق صورة التحويل في محادثة واتساب.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">بيانات الطلب</p>
+            <h2>إتمام الطلب عبر واتساب</h2>
+          </div>
+
+          <form class="panel form" id="checkoutForm" novalidate>
+            <label class="field">
+              <span>الاسم</span>
+              <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="اسمك">
+            </label>
+
+            <label class="field">
+              <span>رقم التليفون <span class="req">*</span></span>
+              <input type="tel" id="customerPhone" name="customerPhone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+            </label>
+
+            <label class="field">
+              <span>العنوان بالتفصيل <span class="req">*</span></span>
+              <textarea id="customerAddress" name="customerAddress" rows="4" placeholder="المحافظة / المنطقة / الشارع / علامة مميزة" required></textarea>
+            </label>
+
+            <label class="field">
+              <span>ملاحظات (اختياري)</span>
+              <textarea id="customerNotes" name="customerNotes" rows="3" placeholder="أي ملاحظة على الطلب"></textarea>
+            </label>
+
+            <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn submit-btn">إرسال الطلب على واتساب</button>
+            <p class="muted small-note">بالضغط على الإرسال سيتم فتح واتساب برسالة جاهزة تحتوي تفاصيل طلبك.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="about">
         <div>
           <p class="eyebrow">عن Mazak</p>
           <h2>طعم بسيط وجودة واضحة</h2>
           <p class="muted">منتجات مختارة بعناية لتقديم مذاق طبيعي وجودة تقدر تثق فيها.</p>
         </div>
         <div class="contact-box">
-          <h3>تواصل وطلبات</h3>
-          <p>للطلب أو الاستفسار:</p>
+          <h3>تواصل</h3>
+          <p>للاستفسار أو الطلب عبر واتساب:</p>
           <p class="contact-number" dir="ltr">+20 115 832 9604</p>
-          <a class="btn" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Mazak" target="_blank" rel="noopener">فتح واتساب</a>
+          <a class="btn" href="https://wa.me/201158329604?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20Mazak" target="_blank" rel="noopener">فتح واتساب</a>
         </div>
       </div>
     </section>
   </main>
 
+  <a class="mobile-cart" href="#checkout" id="mobileCart" aria-label="فتح السلة">
+    <span>السلة</span>
+    <strong id="mobileCartCount">0</strong>
+  </a>
+
   <footer class="footer">
     <div class="container footer-inner">
       <p>© 2026 Mazak</p>
-      <p class="muted">Made with care.</p>
+      <p class="muted">Natural taste, simple ordering.</p>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
