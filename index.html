@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260410i">
+  <link rel="stylesheet" href="styles.css?v=20260410j">
 </head>
 <body>
   <div class="promo-banner" id="promoBanner" role="status" aria-live="polite">
@@ -313,10 +313,11 @@
               <div class="summary-row delivery-row">
                 <label for="deliveryFee">رسوم التوصيل</label>
                 <div class="delivery-input-wrap">
-                  <input type="number" id="deliveryFee" min="0" step="1" value="50" inputmode="numeric">
+                  <input type="number" id="deliveryFee" min="0" step="1" value="50" inputmode="numeric" readonly aria-readonly="true">
                   <span>جنيه</span>
                 </div>
               </div>
+              <p class="muted small-note">يتم تحديد رسوم التوصيل تلقائيًا حسب المحافظة.</p>
 
               <div class="summary-row">
                 <span>الإجمالي</span>
@@ -342,7 +343,7 @@
               <p class="muted small-note" id="copyCashFeedback" aria-live="polite"></p>
             </div>
           </div>
-          <p class="muted small-note" style="margin-top:14px;">بديل (اختياري): يمكن استخدام <span dir="ltr">Microsoft Forms</span> مربوط بـ <span dir="ltr">Excel</span> على OneDrive لاستقبال الطلبات في جدول.</p>
+
         </div>
 
         <div class="checkout-side">
@@ -407,9 +408,14 @@
 
             <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
 
+            <label class="field checkbox-field deposit-confirm-field">
+              <input type="checkbox" id="depositConfirmed">
+              <span id="depositConfirmText">تم تحويل المقدم (0 جنيه) وسأقوم بإرفاق صورة التحويل في واتساب.</span>
+            </label>
+
             <div class="form-actions">
               <button type="button" class="btn btn-outline submit-btn" id="previewOrderBtn">مراجعة الطلب</button>
-              <button type="submit" class="btn submit-btn" id="submitWhatsAppBtn">إرسال الطلب على واتساب</button>
+              <button type="submit" class="btn submit-btn" id="submitWhatsAppBtn" disabled>إرسال الطلب على واتساب</button>
             </div>
             <div class="form-actions secondary-actions">
               <button type="button" class="btn btn-outline submit-btn" id="printOrderBtn">طباعة ملخص الطلب</button>
@@ -418,7 +424,7 @@
             <div class="order-tools">
               <button type="button" class="btn btn-outline" id="shareCartBtn">مشاركة رابط السلة</button>
               <button type="button" class="btn btn-outline" id="clearFormBtn">تفريغ البيانات</button>
-              <a class="btn btn-outline" id="formOrderBtn" href="#" target="_blank" rel="noopener" style="display:none;">تسجيل الطلب في فورم</a>
+              <a class="btn btn-outline" id="formOrderBtn" href="#" target="_blank" rel="noopener" style="display:none;">تأكيد وتسجيل الطلب مباشرة (بدون واتساب)</a>
               <span class="small-pill" id="shareCartFeedback" aria-live="polite"></span>
             </div>
             <p class="muted small-note">بالضغط على الإرسال سيتم فتح واتساب برسالة جاهزة تحتوي تفاصيل طلبك ورقم الطلب.</p>
@@ -444,7 +450,7 @@
         </details>
         <details class="faq-item">
           <summary>كم رسوم التوصيل؟</summary>
-          <p>تبدأ من 50 جنيه وقد تزيد حسب المنطقة. يمكنك تعديل الرسوم في صفحة الطلب قبل الإرسال.</p>
+          <p>تُحسب رسوم التوصيل تلقائيًا حسب المحافظة المختارة (تبدأ من 50 جنيه).</p>
         </details>
         <details class="faq-item">
           <summary>هل يمكن تعديل الطلب بعد الإرسال؟</summary>
@@ -473,7 +479,37 @@
             <p>لأي تعديل أو استفسار بعد الطلب، تواصل على واتساب واذكر رقم الطلب.</p>
           </article>
         </div>
-        <p class="muted small-note">يمكنك تعديل نصوص السياسات دي لاحقًا حسب طريقة شغلك الحقيقية.</p>
+
+      </div>
+    </section>
+
+    <section class="section container" id="reviews">
+      <div class="section-head">
+        <p class="eyebrow">آراء العملاء</p>
+        <h2>ثقة تتبني مع أول طلب</h2>
+      </div>
+      <div class="grid">
+        <article class="card review-card">
+          <div class="card-body">
+            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
+            <p class="review-text">سيتم إضافة آراء أول العملاء بعد استلام الطلبات الأولى.</p>
+            <p class="review-meta">عميل Mazak</p>
+          </div>
+        </article>
+        <article class="card review-card">
+          <div class="card-body">
+            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
+            <p class="review-text">لو جربت منتج من Mazak، رأيك يهمنا وسنضيفه هنا بعد موافقتك.</p>
+            <p class="review-meta">مساحة لرأي العميل</p>
+          </div>
+        </article>
+        <article class="card review-card">
+          <div class="card-body">
+            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
+            <p class="review-text">يمكنك إرسال رأيك أو صورة من رسالة واتساب بعد الطلب، وسنعرضها في هذا القسم.</p>
+            <p class="review-meta">بعد الإطلاق</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -535,6 +571,6 @@
   </footer>
 
   <div class="toast" id="toast" aria-live="polite"></div>
-  <script src="app.js?v=20260410i"></script>
+  <script src="app.js?v=20260410j"></script>
 </body>
 </html>

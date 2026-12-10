@@ -58,6 +58,9 @@
   const mobileCartCountEl = document.getElementById('mobileCartCount');
   const mobileCartTotalEl = document.getElementById('mobileCartTotal');
   const form = document.getElementById('checkoutForm');
+  const depositConfirmedEl = document.getElementById('depositConfirmed');
+  const depositConfirmTextEl = document.getElementById('depositConfirmText');
+  const submitWhatsAppBtn = document.getElementById('submitWhatsAppBtn');
   const formErrorEl = document.getElementById('formError');
   const addFeedbackEl = document.getElementById('addFeedback');
   const couponInput = document.getElementById('couponCode');
@@ -242,12 +245,13 @@
     const nameOk = name.split(/\s+/).filter(Boolean).length >= 2;
     const phoneOk = phone.replace(/\D/g, '').length === 11;
     const addressOk = address.length >= 8;
-    return { hasCart: cart.length > 0, nameOk, phoneOk, addressOk, ready: cart.length > 0 && nameOk && phoneOk && addressOk };
+    const depositOk = !!(depositConfirmedEl && depositConfirmedEl.checked);
+    return { hasCart: cart.length > 0, nameOk, phoneOk, addressOk, depositOk, ready: cart.length > 0 && nameOk && phoneOk && addressOk && depositOk };
   }
 
   function updateProgressAndStepper() {
     const r = getFormReadiness();
-    const checks = [r.hasCart, r.nameOk, r.phoneOk, r.addressOk];
+    const checks = [r.hasCart, r.nameOk, r.phoneOk, r.addressOk, r.depositOk];
     const done = checks.filter(Boolean).length;
     const pct = Math.round((done / checks.length) * 100);
     const bar = document.getElementById('progressBar');
@@ -260,6 +264,7 @@
       else if (!r.nameOk) hint.textContent = 'اكتب الاسم (خانتين) للمتابعة.';
       else if (!r.phoneOk) hint.textContent = 'اكتب رقم تليفون مكون من 11 رقم.';
       else if (!r.addressOk) hint.textContent = 'اكتب العنوان بالتفصيل لإكمال الطلب.';
+      else if (!r.depositOk) hint.textContent = 'حوّل المقدم ثم فعّل مربع تأكيد التحويل قبل الإرسال.';
       else hint.textContent = 'الطلب جاهز للمراجعة والإرسال على واتساب.';
     }
 
@@ -287,7 +292,7 @@
     }
     if (!r.ready) {
       label.textContent = 'السلة';
-      cta.textContent = 'كمّل البيانات';
+      cta.textContent = (!r.hasCart) ? 'ابدأ الطلب' : (!r.depositOk && r.nameOk && r.phoneOk && r.addressOk ? 'أكّد المقدم' : 'كمّل البيانات');
       cta.dataset.action = 'checkout';
       return;
     }
@@ -438,6 +443,8 @@
     depositEl.textContent = formatEGP(t.deposit);
     remainingEl.textContent = formatEGP(t.remaining);
     mobileCartTotalEl.textContent = formatEGP(t.total);
+    if (depositConfirmTextEl) depositConfirmTextEl.textContent = `تم تحويل المقدم (${formatEGP(t.deposit)}) وسأقوم بإرفاق صورة التحويل في واتساب.`;
+    if (submitWhatsAppBtn) submitWhatsAppBtn.disabled = !(depositConfirmedEl && depositConfirmedEl.checked);
 
     if (appliedCoupon && coupons[appliedCoupon]) {
       couponInput.value = appliedCoupon;
@@ -766,8 +773,9 @@
     if (digits.length !== 11) { showError('رقم التليفون لازم يكون 11 رقم (مثال: 01128966708).'); document.getElementById('customerPhone').focus(); return null; }
     if (!address) { showError('من فضلك اكتب العنوان بالتفصيل.'); document.getElementById('customerAddress').focus(); return null; }
     if (address.length < 8) { showError('اكتب العنوان بالتفصيل أكثر (منطقة/شارع/علامة مميزة).'); document.getElementById('customerAddress').focus(); return null; }
+    if (!depositConfirmedEl || !depositConfirmedEl.checked) { showError('من فضلك فعّل مربع تأكيد تحويل المقدم قبل إرسال الطلب.'); depositConfirmedEl?.focus(); return null; }
     clearError();
-    return { name, phone, address, notes, isGift, giftNote, deliveryTime, deliveryTimeAlt };
+    return { name, phone, address, notes, isGift, giftNote, deliveryTime, deliveryTimeAlt, depositConfirmed: true };
   }
 
   async function copyText(text) {
@@ -910,9 +918,10 @@
       if (el) el.addEventListener('input', () => { clearError(); updateProgressAndStepper(); updateMobileCta(); });
     });
     if (deliveryTimeEl) deliveryTimeEl.addEventListener('change', () => { clearError(); updateProgressAndStepper(); updateMobileCta(); });
+    if (depositConfirmedEl) depositConfirmedEl.addEventListener('change', () => { clearError(); render(); updateProgressAndStepper(); updateMobileCta(); });
     function syncGiftNote() { giftNoteWrap.style.display = isGiftEl.checked ? 'flex' : 'none'; }
-  isGiftEl.addEventListener('change', () => { syncGiftNote(); clearError(); });
-  syncGiftNote();
+    isGiftEl.addEventListener('change', () => { syncGiftNote(); clearError(); });
+    syncGiftNote();
 
     ['customerName', 'customerPhone', 'customerAddress'].forEach((id) => {
       const el = document.getElementById(id);
@@ -1006,6 +1015,7 @@
       if (govSearch) govSearch.value = 'القاهرة';
       if (govResults) { govResults.classList.remove('open'); govResults.innerHTML = ''; }
       if (deliveryInput) deliveryInput.value = '50';
+      if (depositConfirmedEl) depositConfirmedEl.checked = false;
 
       try { localStorage.removeItem(CUSTOMER_KEY); } catch {}
       clearError();
