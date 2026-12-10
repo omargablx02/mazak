@@ -64,8 +64,7 @@
   const depositConfirmedEl = document.getElementById('depositConfirmed');
   const depositConfirmTextEl = document.getElementById('depositConfirmText');
   const submitWhatsAppBtn = document.getElementById('submitWhatsAppBtn');
-  const paymentMethodCashEl = document.getElementById('paymentMethodCash');
-  const paymentMethodInstapayEl = document.getElementById('paymentMethodInstapay');
+  const paymentMethodRadios = () => Array.from(document.querySelectorAll('input[name="paymentMethod"]'));
   const cashPanelEl = document.getElementById('cashPanel');
   const instapayPanelEl = document.getElementById('instapayPanel');
   const cashNumberEl = document.getElementById('cashNumber');
@@ -206,9 +205,19 @@
   }
 
   function getDeliveryFee() {
-    const value = Number(deliveryInput.value);
-    if (!Number.isFinite(value) || value < 0) return 0;
-    return Math.round(value * 100) / 100;
+    // اعتمد على المحافظة المختارة (وليس على قيمة input القابلة للتلاعب من Inspect)
+    const gov = getSelectedGovernorate();
+    const fee = gov ? Number(gov.fee) : 0;
+    if (!Number.isFinite(fee) || fee < 0) return 0;
+    return Math.round(fee * 100) / 100;
+  }
+
+  function syncDeliveryFeeUI() {
+    const gov = getSelectedGovernorate();
+    const fee = gov ? Number(gov.fee) : 0;
+    const safe = (!Number.isFinite(fee) || fee < 0) ? 0 : Math.round(fee * 100) / 100;
+    if (deliveryInput) deliveryInput.value = String(safe);
+    return safe;
   }
   function getLineUnitPrice(item) {
     if (item.kind === 'bundle') return bundles[item.id] ? bundles[item.id].price : 0;
@@ -253,8 +262,8 @@
   }
 
   function getSelectedPaymentMethod() {
-    if (paymentMethodInstapayEl && paymentMethodInstapayEl.checked) return 'instapay';
-    return 'cash';
+    const checked = paymentMethodRadios().find((el) => el.checked);
+    return checked ? checked.value : 'cash';
   }
   function getPaymentMethodLabel(method) {
     return method === 'instapay' ? 'InstaPay' : 'اتصالات كاش';
@@ -347,7 +356,11 @@
       if (t && t.textContent === message) { t.textContent = ''; t.classList.remove('show'); }
     }, 2400);
   }
-  function setCouponFeedback(message, isError) { couponFeedbackEl.textContent = message; couponFeedbackEl.style.color = isError ? '#e07a6b' : ''; }
+  function setCouponFeedback(message, isError) {
+    couponFeedbackEl.textContent = message;
+    couponFeedbackEl.style.color = isError ? '#e07a6b' : '';
+    couponFeedbackEl.style.display = message ? 'block' : 'none';
+  }
   function setCopyFeedback(el, message) {
     el.textContent = message;
     if (!message) return;
@@ -482,6 +495,8 @@
     } else if (!couponInput.value.trim()) {
       setCouponFeedback('', false);
     }
+    const clearCouponBtn = document.getElementById('clearCouponBtn');
+    if (clearCouponBtn) clearCouponBtn.style.display = (couponInput.value.trim() || appliedCoupon) ? 'inline-flex' : 'none';
 
     renderCrossSell();
     renderSavedOrderBar();
@@ -644,9 +659,9 @@
     const prev = getSelectedGovernorate();
     if (hiddenId) hiddenId.value = g.id;
     if (searchInput) searchInput.value = g.name;
-    deliveryInput.value = String(g.fee);
     applyGovernorateToAddress(g.name, prev ? prev.name : '');
     if (resultsEl) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; }
+    syncDeliveryFeeUI();
     render();
   }
 
@@ -659,7 +674,8 @@
     if (hiddenId && !hiddenId.value) hiddenId.value = 'cairo';
     const initial = getSelectedGovernorate();
     if (searchInput && !searchInput.value) searchInput.value = initial.name;
-    deliveryInput.value = String(initial.fee);
+    if (hiddenId) hiddenId.value = initial.id;
+    syncDeliveryFeeUI();
     renderDeliveryOptions('', { show: false });
 
     if (resultsEl) {
@@ -677,7 +693,7 @@
         const exact = DELIVERY_GOVERNORATES.find((g) => normalizeGovText(g.name) === q);
         if (exact) {
           if (hiddenId) hiddenId.value = exact.id;
-          deliveryInput.value = String(exact.fee);
+          syncDeliveryFeeUI();
           render();
         }
         renderDeliveryOptions(searchInput.value, { show: true });
@@ -701,18 +717,36 @@
       if (!wrap) renderDeliveryOptions('', { show: false });
     });
 
-    deliveryInput.addEventListener('input', () => { if (deliveryInput.value !== '' && Number(deliveryInput.value) < 0) deliveryInput.value = '0'; render(); });
+    // الرسوم محسوبة تلقائيًا من المحافظة المختارة؛ تجاهل أي تعديل يدوي.
+    deliveryInput.addEventListener('input', () => { syncDeliveryFeeUI(); render(); });
   }
 
   function bindCoupon() {
+    const clearCouponBtn = document.getElementById('clearCouponBtn');
+    function syncCouponClearBtn() {
+      if (!clearCouponBtn) return;
+      const hasValue = !!(couponInput.value.trim() || appliedCoupon);
+      clearCouponBtn.style.display = hasValue ? 'inline-flex' : 'none';
+    }
     function apply() {
       const code = couponInput.value.trim().toUpperCase();
-      if (!code) { appliedCoupon = ''; saveCoupon(''); setCouponFeedback('تم إزالة الكوبون.', false); render(); return; }
-      if (!coupons[code]) { appliedCoupon = ''; saveCoupon(''); setCouponFeedback('كود الخصم غير صحيح. مثال: MAZAK10', true); render(); return; }
-      appliedCoupon = code; saveCoupon(code); setCouponFeedback(`تم تطبيق الكوبون (${coupons[code].label}).`, false); render();
+      if (!code) { appliedCoupon = ''; saveCoupon(''); setCouponFeedback('', false); syncCouponClearBtn(); render(); return; }
+      if (!coupons[code]) { appliedCoupon = ''; saveCoupon(''); setCouponFeedback('كود الخصم غير صحيح. مثال: MAZAK10', true); syncCouponClearBtn(); render(); return; }
+      appliedCoupon = code; saveCoupon(code); setCouponFeedback(`تم تطبيق الكوبون (${coupons[code].label}).`, false); syncCouponClearBtn(); render();
+    }
+    function clearCoupon() {
+      couponInput.value = '';
+      appliedCoupon = '';
+      saveCoupon('');
+      setCouponFeedback('', false);
+      syncCouponClearBtn();
+      render();
     }
     applyCouponBtn.addEventListener('click', apply);
     couponInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    couponInput.addEventListener('input', syncCouponClearBtn);
+    if (clearCouponBtn) clearCouponBtn.addEventListener('click', clearCoupon);
+    syncCouponClearBtn();
   }
 
   function makeOrderId() {
@@ -847,8 +881,7 @@
 
   function bindPaymentMethod() {
     syncPaymentMethodUI();
-    [paymentMethodCashEl, paymentMethodInstapayEl].forEach((el) => {
-      if (!el) return;
+    paymentMethodRadios().forEach((el) => {
       el.addEventListener('change', () => {
         syncPaymentMethodUI();
         render();

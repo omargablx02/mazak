@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260410j">
+  <link rel="stylesheet" href="styles.css?v=20260410l">
 </head>
 <body>
   <div class="promo-banner" id="promoBanner" role="status" aria-live="polite">
@@ -45,7 +45,7 @@
         <ol>
           <li>أضف المنتجات أو الباقة للسلة</li>
           <li>اكتب بياناتك والعنوان</li>
-          <li>حوّل مقدم 20% (اتصالات كاش)</li>
+          <li>حوّل مقدم 20% (اتصالات كاش أو InstaPay)</li>
           <li>ابعت الطلب على واتساب</li>
         </ol>
       </div>
@@ -291,9 +291,10 @@
                 <div class="coupon-wrap">
                   <input type="text" id="couponCode" placeholder="مثال: MAZAK10" autocomplete="off">
                   <button type="button" class="btn btn-small btn-outline" id="applyCouponBtn">تطبيق</button>
+                  <button type="button" class="btn btn-small btn-outline coupon-clear-btn" id="clearCouponBtn" aria-label="مسح الكوبون" title="مسح الكوبون" style="display:none;">×</button>
                 </div>
               </div>
-              <p class="muted small-note" id="couponFeedback" aria-live="polite"></p>
+              <p class="muted small-note coupon-feedback" id="couponFeedback" aria-live="polite" style="display:none;"></p>
 
               <div class="summary-row" id="discountRow" style="display:none;">
                 <span>الخصم</span>
@@ -333,51 +334,6 @@
               </div>
             </div>
 
-            <div class="payment-box">
-              <div class="payment-head payment-head-wrap">
-                <div>
-                  <h3>تحويل المقدم</h3>
-                  <p class="muted small-note" style="margin:6px 0 0;">اختَر طريقة الدفع المناسبة لك، ثم حوّل المقدم وأرفق صورة/مرجع التحويل في واتساب.</p>
-                </div>
-              </div>
-
-              <div class="payment-methods" role="radiogroup" aria-label="طريقة دفع المقدم">
-                <label class="payment-method-option">
-                  <input type="radio" name="paymentMethod" value="instapay" id="paymentMethodInstapay">
-                  <span>InstaPay</span>
-                </label>
-                <label class="payment-method-option">
-                  <input type="radio" name="paymentMethod" value="cash" id="paymentMethodCash" checked>
-                  <span>اتصالات كاش</span>
-                </label>
-              </div>
-
-              <div class="payment-panel" id="instapayPanel" style="display:none;">
-                <p class="muted small-note" style="margin:0 0 8px;">عنوان InstaPay (IPA) / رابط الدفع:</p>
-                <p class="payment-number" dir="ltr" id="instapayValue">سيتم إضافة عنوان InstaPay قريبًا</p>
-                <div class="payment-actions">
-                  <button type="button" class="btn btn-small btn-outline" id="copyInstapayBtn">نسخ عنوان InstaPay</button>
-                  <a class="btn btn-small" id="openInstapayBtn" href="#" target="_blank" rel="noopener" style="display:none;">افتح InstaPay</a>
-                </div>
-                <p class="muted small-note" id="copyInstapayFeedback" aria-live="polite"></p>
-              </div>
-
-              <div class="payment-panel" id="cashPanel">
-                <p class="muted small-note" style="margin:0 0 8px;">رقم محفظة اتصالات كاش:</p>
-                <p class="payment-number" dir="ltr" id="cashNumber">01128966708</p>
-                <div class="payment-actions">
-                  <button type="button" class="btn btn-small btn-outline" id="copyCashBtn">نسخ الرقم</button>
-                </div>
-                <p class="muted small-note" id="copyCashFeedback" aria-live="polite"></p>
-              </div>
-
-              <label class="field" id="paymentReferenceWrap" style="margin-top:14px; display:none;">
-                <span>الرقم المرجعي للتحويل (اختياري)</span>
-                <input type="text" id="paymentReference" placeholder="مثال: رقم مرجع الإيصال من InstaPay">
-              </label>
-
-              <p class="muted small-note" style="margin-top:10px;">بعد التحويل، فعّل مربع تأكيد المقدم وأرفق صورة الإيصال في واتساب.</p>
-            </div>
           </div>
 
         </div>
@@ -444,10 +400,54 @@
 
             <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
 
-            <label class="field checkbox-field deposit-confirm-field">
-              <input type="checkbox" id="depositConfirmed">
-              <span id="depositConfirmText">تم تحويل المقدم (0 جنيه) وسأقوم بإرفاق صورة التحويل في واتساب.</span>
-            </label>
+            <div class="payment-box payment-box-inline">
+              <div class="payment-head payment-head-wrap">
+                <div>
+                  <h3>تأكيد الدفع / تحويل المقدم</h3>
+                  <p class="muted small-note" style="margin:6px 0 0;">اختَر طريقة الدفع، حوّل المقدم، ثم فعّل مربع التأكيد قبل إرسال الطلب.</p>
+                </div>
+              </div>
+
+              <div class="payment-methods" role="radiogroup" aria-label="طريقة دفع المقدم">
+                <label class="payment-method-option">
+                  <input type="radio" name="paymentMethod" value="instapay" id="paymentMethodInstapay">
+                  <span>InstaPay</span>
+                </label>
+                <label class="payment-method-option">
+                  <input type="radio" name="paymentMethod" value="cash" id="paymentMethodCash" checked>
+                  <span>اتصالات كاش</span>
+                </label>
+              </div>
+
+              <div class="payment-panel" id="instapayPanel" style="display:none;">
+                <p class="muted small-note" style="margin:0 0 8px;">عنوان InstaPay (IPA) / رابط الدفع:</p>
+                <p class="payment-number" dir="ltr" id="instapayValue">سيتم إضافة عنوان InstaPay قريبًا</p>
+                <div class="payment-actions">
+                  <button type="button" class="btn btn-small btn-outline" id="copyInstapayBtn">نسخ عنوان InstaPay</button>
+                  <a class="btn btn-small" id="openInstapayBtn" href="#" target="_blank" rel="noopener" style="display:none;">افتح InstaPay</a>
+                </div>
+                <p class="muted small-note" id="copyInstapayFeedback" aria-live="polite"></p>
+              </div>
+
+              <div class="payment-panel" id="cashPanel">
+                <p class="muted small-note" style="margin:0 0 8px;">رقم محفظة اتصالات كاش:</p>
+                <p class="payment-number" dir="ltr" id="cashNumber">01128966708</p>
+                <div class="payment-actions">
+                  <button type="button" class="btn btn-small btn-outline" id="copyCashBtn">نسخ الرقم</button>
+                </div>
+                <p class="muted small-note" id="copyCashFeedback" aria-live="polite"></p>
+              </div>
+
+              <label class="field" id="paymentReferenceWrap" style="margin-top:14px; display:none;">
+                <span>الرقم المرجعي للتحويل (اختياري)</span>
+                <input type="text" id="paymentReference" placeholder="مثال: رقم مرجع الإيصال من InstaPay">
+              </label>
+
+              <label class="field checkbox-field deposit-confirm-field" style="margin-top:14px;">
+                <input type="checkbox" id="depositConfirmed">
+                <span id="depositConfirmText">تم تحويل المقدم (0 جنيه) وسأقوم بإرفاق صورة التحويل في واتساب.</span>
+              </label>
+            </div>
 
             <div class="form-actions">
               <button type="button" class="btn btn-outline submit-btn" id="previewOrderBtn">مراجعة الطلب</button>
@@ -482,7 +482,7 @@
         </details>
         <details class="faq-item">
           <summary>كيف يتم تأكيد الطلب؟</summary>
-          <p>يتم تحويل مقدم 20% من إجمالي الطلب على اتصالات كاش رقم <span dir="ltr">01128966708</span> ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
+          <p>يتم تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
         </details>
         <details class="faq-item">
           <summary>كم رسوم التوصيل؟</summary>
@@ -508,7 +508,7 @@
           </article>
           <article class="panel policy-card">
             <h3>الدفع</h3>
-            <p>يتم تأكيد الطلب بعد تحويل مقدم 20% على اتصالات كاش وإرسال صورة التحويل في واتساب.</p>
+            <p>يتم تأكيد الطلب بعد تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
           </article>
           <article class="panel policy-card">
             <h3>ملاحظات</h3>
@@ -519,33 +519,38 @@
       </div>
     </section>
 
-    <section class="section container" id="reviews">
-      <div class="section-head">
-        <p class="eyebrow">آراء العملاء</p>
-        <h2>ثقة تتبني مع أول طلب</h2>
-      </div>
-      <div class="grid">
-        <article class="card review-card">
-          <div class="card-body">
-            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
-            <p class="review-text">سيتم إضافة آراء أول العملاء بعد استلام الطلبات الأولى.</p>
-            <p class="review-meta">عميل Mazak</p>
-          </div>
-        </article>
-        <article class="card review-card">
-          <div class="card-body">
-            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
-            <p class="review-text">لو جربت منتج من Mazak، رأيك يهمنا وسنضيفه هنا بعد موافقتك.</p>
-            <p class="review-meta">مساحة لرأي العميل</p>
-          </div>
-        </article>
-        <article class="card review-card">
-          <div class="card-body">
-            <p class="review-stars" aria-label="تقييم 5 من 5">★★★★★</p>
-            <p class="review-text">يمكنك إرسال رأيك أو صورة من رسالة واتساب بعد الطلب، وسنعرضها في هذا القسم.</p>
-            <p class="review-meta">بعد الإطلاق</p>
-          </div>
-        </article>
+    <section class="section" id="guarantee">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ضمان Mazak</p>
+          <h2>جودة تقدر تطمن لها من أول طلب</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-body">
+              <p class="review-stars">🌿</p>
+              <h3>طبيعي 100% بدون إضافات</h3>
+              <p class="review-text">نختار منتجاتنا من مصادر موثوقة لضمان أعلى درجة نقاء وطعم أصلي بدون أي خلط أو مواد حافظة.</p>
+              <p class="review-meta">فحص واختيار دقيق</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <p class="review-stars">🛡️</p>
+              <h3>تغليف محكم وآمن للتوصيل</h3>
+              <p class="review-text">نستخدم عبوات محكمة الغلق وتغليفاً مخصصاً لحماية الطلب أثناء الشحن لأي محافظة في مصر.</p>
+              <p class="review-meta">شحن آمن لجميع المحافظات</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <p class="review-stars">🤝</p>
+              <h3>حق المعاينة والاستبدال الفوري</h3>
+              <p class="review-text">إذا وصلك المنتج بأي عيب أو مخالفة للمواصفات، نلتزم باستبداله فوراً أو استرداد المقدم بالكامل.</p>
+              <p class="review-meta">رضا العميل أولاً</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -607,6 +612,6 @@
   </footer>
 
   <div class="toast" id="toast" aria-live="polite"></div>
-  <script src="app.js?v=20260410j"></script>
+  <script src="app.js?v=20260410l"></script>
 </body>
 </html>

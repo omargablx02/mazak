@@ -1,20 +1,33 @@
 # Mazak
 
-Static website for Mazak products (GitHub Pages ready).
+موقع ثابت (Static) لعرض وطلب منتجات Mazak مع سلة شراء وتجهيز طلب واتساب.
 
-## Local files
-- `index.html` — main page (products, WhatsApp order buttons, contact)
-- `styles.css` — styles
+**Live:** https://omargablx02.github.io/mazak/
 
-## Before publishing
-Replace placeholders in `index.html`:
-- `20XXXXXXXXXX` -> your WhatsApp number (international format, no +)
-- Product names / weights / prices
-- `+20 XXX XXX XXXX` contact text
-- Product images (replace the `صورة المنتج` placeholder blocks)
+## الميزات
+- سلة ديناميكية (إضافة/حذف/تعديل كمية) مع حفظ السلة في `localStorage`
+- منتجات وباقات بأسعار وأحجام مختلفة + خصم كوبون
+- حساب رسوم التوصيل تلقائيًا حسب المحافظة (مع بحث/اقتراحات للمحافظة)
+- تحويل المقدم (20%) مع اختيار طريقة الدفع (اتصالات كاش / InstaPay) ونسخ بيانات الدفع
+- أتمتة رسالة واتساب جاهزة بملخص الطلب (المنتجات، الإجمالي، المقدم، المتبقي، بيانات العميل)
+- حفظ بيانات العميل وآخر طلب محليًا + إعادة إرسال/تكرار الطلب
+- معاينة الطلب قبل الإرسال + طباعة ملخص الطلب
+- وضع داكن + تصميم متجاوب للموبايل
 
-## Publish on GitHub Pages
-1. Create a GitHub repo named `mazak` (or your preferred name).
-2. Push this folder to the repo `main` branch.
-3. In GitHub: Settings -> Pages -> Deploy from branch -> `main` / `/ (root)`.
-4. Site URL will be: `https://omargablx02.github.io/mazak/`
+## ملفات المشروع
+- `index.html` — واجهة الموقع
+- `styles.css` — التنسيقات
+- `app.js` — منطق السلة والطلب والدفع والتوصيل
+- `photo/` — صور المنتجات
+
+## إعداد سريع
+في `app.js` عدّل القيم حسب بياناتك:
+- `WHATSAPP_ORDER_NUMBER` رقم واتساب استقبال الطلبات (صيغة دولية بدون +)
+- `CASH_NUMBER` رقم اتصالات كاش
+- `INSTAPAY_IPA` / `INSTAPAY_LINK` بيانات InstaPay
+
+## التشغيل محليًا
+افتح `index.html` مباشرة في المتصفح (أو استخدم Live Server).
+
+## النشر
+الموقع جاهز للنشر على GitHub Pages من فرع `main` (root).

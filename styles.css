@@ -23,7 +23,7 @@ body {
 }
 
 .container {
-  width: min(1100px, calc(100% - 40px));
+  width: min(1280px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -493,7 +493,14 @@ body {
   color: var(--text);
 }
 .delivery-input-wrap input { width: 120px; min-width: 120px; }
-.delivery-input-wrap input[readonly] { background: #1a1614; color: #e9dccb; cursor: default; }
+.delivery-input-wrap input[readonly] {
+  background: #171312;
+  color: #bfb2a1;
+  cursor: not-allowed;
+  border-style: dashed;
+  user-select: none;
+  pointer-events: none;
+}
 .delivery-row .delivery-input-wrap { justify-content: flex-end; }
 .delivery-select-wrap select { min-width: 220px; max-width: 100%; }
 .delivery-governorate-wrap {
@@ -560,6 +567,8 @@ body {
 .gov-note { margin: 0; font-size: 0.82rem; line-height: 1.6; }
 .coupon-wrap { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
 .coupon-wrap input { width: 170px; text-transform: uppercase; }
+.coupon-clear-btn { min-width: 40px; padding-inline: 10px; font-size: 1.1rem; line-height: 1; }
+.coupon-feedback:empty { display:none !important; }
 
 .payment-box {
   margin-top: 20px;
@@ -584,6 +593,9 @@ body {
   border:1px solid var(--border); border-radius:10px; background:#1e1916; cursor:pointer;
 }
 .payment-method-option input { accent-color:#d08a4a; }
+.payment-method-option:has(input:checked) { border-color: #d08a4a; background: #2a211a; box-shadow: 0 0 0 1px rgba(208,138,74,.25) inset; }
+.payment-box-inline { margin-top: 12px; }
+.payment-box-inline .payment-head h3 { margin-bottom: 0; }
 .payment-panel { padding: 12px; border:1px solid #3a332d; border-radius: 12px; background:#1b1715; }
 .payment-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
 
@@ -851,3 +863,5 @@ body {
 .review-stars { margin: 0 0 8px; color: #f0c46c; font-size: 1.1rem; letter-spacing: 2px; }
 .review-text { margin: 0 0 10px; color: var(--muted); line-height: 1.8; }
 .review-meta { margin: 0; font-weight: 700; color: #f0dcc2; font-size: 0.92rem; }
+
+#openInstapayBtn[style*="display: none"] { display: none !important; }
