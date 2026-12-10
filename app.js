@@ -1,6 +1,9 @@
 (() => {
   const WHATSAPP_ORDER_NUMBER = '201128966708';
   const CASH_NUMBER = '01128966708';
+  // بيانات InstaPay (عنوان IPA / رابط دفع)
+  const INSTAPAY_IPA = 'test@instapay';
+  const INSTAPAY_LINK = 'https://ipn.eg/testlink';
   const DEPOSIT_RATE = 0.2;
   const STORAGE_KEY = 'mazak_cart_v1';
   const CUSTOMER_KEY = 'mazak_customer_v1';
@@ -61,6 +64,17 @@
   const depositConfirmedEl = document.getElementById('depositConfirmed');
   const depositConfirmTextEl = document.getElementById('depositConfirmText');
   const submitWhatsAppBtn = document.getElementById('submitWhatsAppBtn');
+  const paymentMethodCashEl = document.getElementById('paymentMethodCash');
+  const paymentMethodInstapayEl = document.getElementById('paymentMethodInstapay');
+  const cashPanelEl = document.getElementById('cashPanel');
+  const instapayPanelEl = document.getElementById('instapayPanel');
+  const cashNumberEl = document.getElementById('cashNumber');
+  const instapayValueEl = document.getElementById('instapayValue');
+  const copyInstapayBtn = document.getElementById('copyInstapayBtn');
+  const copyInstapayFeedbackEl = document.getElementById('copyInstapayFeedback');
+  const openInstapayBtn = document.getElementById('openInstapayBtn');
+  const paymentReferenceEl = document.getElementById('paymentReference');
+  const paymentReferenceWrapEl = document.getElementById('paymentReferenceWrap');
   const formErrorEl = document.getElementById('formError');
   const addFeedbackEl = document.getElementById('addFeedback');
   const couponInput = document.getElementById('couponCode');
@@ -236,6 +250,22 @@
     const deposit = Math.round(total * DEPOSIT_RATE * 100) / 100;
     const remaining = Math.max(0, Math.round((total - deposit) * 100) / 100);
     return { subtotal, discount, discountedSubtotal, delivery, total, deposit, remaining };
+  }
+
+  function getSelectedPaymentMethod() {
+    if (paymentMethodInstapayEl && paymentMethodInstapayEl.checked) return 'instapay';
+    return 'cash';
+  }
+  function getPaymentMethodLabel(method) {
+    return method === 'instapay' ? 'InstaPay' : 'اتصالات كاش';
+  }
+  function getPaymentDestination(method) {
+    if (method === 'instapay') {
+      if (INSTAPAY_LINK) return INSTAPAY_LINK;
+      if (INSTAPAY_IPA) return INSTAPAY_IPA;
+      return 'سيتم إضافة عنوان InstaPay قريبًا';
+    }
+    return CASH_NUMBER;
   }
 
   function getFormReadiness() {
@@ -743,9 +773,13 @@
     if (formData.isGift) lines.push(`هدية: نعم${formData.giftNote ? ` - رسالة الهدية: ${formData.giftNote}` : ''}`);
     if (formData.notes) lines.push(`ملاحظات: ${formData.notes}`);
     lines.push('');
-    lines.push('ملاحظة الدفع:');
-    lines.push(`سأحوّل مقدم 20% (${formatEGP(t.deposit)}) على اتصالات كاش: ${CASH_NUMBER}`);
-    lines.push('وسأرفق صورة التحويل في الشات للتأكيد.');
+    lines.push('الدفع:');
+    const pm = getSelectedPaymentMethod();
+    lines.push(`طريقة دفع المقدم: ${getPaymentMethodLabel(pm)}`);
+    lines.push(`وجهة التحويل: ${getPaymentDestination(pm)}`);
+    if (formData.paymentReference) lines.push(`الرقم المرجعي للتحويل: ${formData.paymentReference}`);
+    lines.push(`المقدم المطلوب تحويله (20%): ${formatEGP(t.deposit)}`);
+    lines.push('سأرفق صورة/إيصال التحويل في واتساب للتأكيد.');
     return lines.join('\n');
   }
 
@@ -761,6 +795,8 @@
     const giftNote = giftNoteEl.value.trim();
     const deliveryTime = deliveryTimeEl ? deliveryTimeEl.value.trim() : '';
     const deliveryTimeAlt = deliveryTimeAltEl ? deliveryTimeAltEl.value.trim() : '';
+    const paymentMethod = getSelectedPaymentMethod();
+    const paymentReference = (paymentReferenceEl?.value || '').trim();
 
     if (cart.length === 0) { showError('السلة فارغة. أضف منتجًا واحدًا على الأقل قبل إرسال الطلب.'); document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' }); return null; }
     const t = getTotals();
@@ -775,7 +811,7 @@
     if (address.length < 8) { showError('اكتب العنوان بالتفصيل أكثر (منطقة/شارع/علامة مميزة).'); document.getElementById('customerAddress').focus(); return null; }
     if (!depositConfirmedEl || !depositConfirmedEl.checked) { showError('من فضلك فعّل مربع تأكيد تحويل المقدم قبل إرسال الطلب.'); depositConfirmedEl?.focus(); return null; }
     clearError();
-    return { name, phone, address, notes, isGift, giftNote, deliveryTime, deliveryTimeAlt, depositConfirmed: true };
+    return { name, phone, address, notes, isGift, giftNote, deliveryTime, deliveryTimeAlt, depositConfirmed: true, paymentMethod, paymentReference };
   }
 
   async function copyText(text) {
@@ -787,11 +823,56 @@
     document.body.removeChild(ta); return ok;
   }
 
+  function syncPaymentMethodUI() {
+    const method = getSelectedPaymentMethod();
+    if (cashPanelEl) cashPanelEl.style.display = method === 'cash' ? 'block' : 'none';
+    if (instapayPanelEl) instapayPanelEl.style.display = method === 'instapay' ? 'block' : 'none';
+    if (paymentReferenceWrapEl) paymentReferenceWrapEl.style.display = method === 'instapay' ? 'flex' : 'none';
+    if (cashNumberEl) cashNumberEl.textContent = CASH_NUMBER;
+    if (instapayValueEl) {
+      const value = INSTAPAY_IPA || INSTAPAY_LINK || 'سيتم إضافة عنوان InstaPay قريبًا';
+      instapayValueEl.textContent = value;
+    }
+    if (copyInstapayBtn) copyInstapayBtn.disabled = !(INSTAPAY_IPA || INSTAPAY_LINK);
+    if (openInstapayBtn) {
+      if (INSTAPAY_LINK) {
+        openInstapayBtn.href = INSTAPAY_LINK;
+        openInstapayBtn.style.display = 'inline-flex';
+      } else {
+        openInstapayBtn.style.display = 'none';
+      }
+    }
+    if (method !== 'instapay' && paymentReferenceEl) paymentReferenceEl.value = '';
+  }
+
+  function bindPaymentMethod() {
+    syncPaymentMethodUI();
+    [paymentMethodCashEl, paymentMethodInstapayEl].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('change', () => {
+        syncPaymentMethodUI();
+        render();
+      });
+    });
+  }
+
   function bindCopy() {
     copyCashBtn.addEventListener('click', async () => {
       try { const ok = await copyText(CASH_NUMBER); setCopyFeedback(copyCashFeedbackEl, ok ? 'تم نسخ رقم اتصالات كاش.' : 'لم يتم النسخ، انسخ الرقم يدويًا.'); }
       catch { setCopyFeedback(copyCashFeedbackEl, 'لم يتم النسخ، انسخ الرقم يدويًا.'); }
     });
+    if (copyInstapayBtn) {
+      copyInstapayBtn.addEventListener('click', async () => {
+        const value = INSTAPAY_IPA || INSTAPAY_LINK;
+        if (!value) { setCopyFeedback(copyInstapayFeedbackEl, 'لم يتم إضافة عنوان InstaPay بعد. استخدم اتصالات كاش حاليًا.'); return; }
+        try {
+          const ok = await copyText(value);
+          setCopyFeedback(copyInstapayFeedbackEl, ok ? 'تم نسخ بيانات InstaPay.' : 'لم يتم النسخ، انسخ البيانات يدويًا.');
+        } catch {
+          setCopyFeedback(copyInstapayFeedbackEl, 'لم يتم النسخ، انسخ البيانات يدويًا.');
+        }
+      });
+    }
     copyOrderBtn.addEventListener('click', async () => {
       const data = validate();
       if (!data) return;
@@ -1101,7 +1182,13 @@
         ${formData.isGift ? `<div><strong>هدية:</strong> نعم ${formData.giftNote ? `- ${escapeHtml(formData.giftNote)}` : ''}</div>` : ''}
         ${formData.notes ? `<div><strong>ملاحظات:</strong> ${escapeHtml(formData.notes)}</div>` : ''}
       </div>
-      <div class="box"><strong>الدفع:</strong> تحويل مقدم 20% على اتصالات كاش <span dir="ltr">${CASH_NUMBER}</span> ثم إرسال صورة التحويل على واتساب.</div>
+      <div class="box">
+        <div><strong>طريقة دفع المقدم:</strong> ${escapeHtml(getPaymentMethodLabel(formData.paymentMethod || getSelectedPaymentMethod()))}</div>
+        <div><strong>وجهة التحويل:</strong> <span dir="ltr">${escapeHtml(getPaymentDestination(formData.paymentMethod || getSelectedPaymentMethod()))}</span></div>
+        ${formData.paymentReference ? `<div><strong>الرقم المرجعي للتحويل:</strong> ${escapeHtml(formData.paymentReference)}</div>` : ''}
+        <div><strong>المقدم المطلوب:</strong> ${formatEGP(t.deposit)}</div>
+        <div class="muted">يرجى إرفاق صورة/إيصال التحويل في واتساب للتأكيد.</div>
+      </div>
       <p class="muted">Mazak</p>
       <script>window.onload=function(){window.print();}<\/script>
       </body></html>`;
@@ -1280,6 +1367,7 @@
   safeBind('bindCartControls', bindCartControls);
   safeBind('bindDelivery', bindDelivery);
   safeBind('bindCoupon', bindCoupon);
+  safeBind('bindPaymentMethod', bindPaymentMethod);
   safeBind('bindCopy', bindCopy);
   safeBind('bindForm', bindForm);
   safeBind('bindBundles', bindBundles);
