@@ -12,6 +12,8 @@
 
 مش محتاج تكتب العناوين بنفسك. السكريبت بيكتبها أول مرة لوحده.
 
+لو التاب فيه صفوف قديمة أو عناوين قديمة (مثلاً عمودين وقت)، امسح كل الصفوف من التاب — بما فيها صف العناوين. أول طلب جديد هيكتب العناوين الصح.
+
 ## 2) افتح Apps Script
 
 1. من جوه الشيت: `Extensions` ← `Apps Script`.
@@ -26,49 +28,91 @@ function doPost(e) {
 
   if (sheet.getLastRow() === 0) {
     sheet.appendRow([
-      'وقت التسجيل', 'رقم الطلب', 'الاسم', 'التليفون', 'المحافظة', 'العنوان',
+      'رقم الأوردر', 'الاسم', 'التليفون', 'المحافظة', 'العنوان',
       'المنتجات', 'إجمالي المنتجات', 'الخصم', 'الكوبون', 'التوصيل', 'الإجمالي',
-      'المقدم', 'طريقة الدفع', 'وقت التوصيل', 'هدية', 'ملاحظات', 'صفحة الطلب'
+      'المقدم', 'طريقة الدفع', 'وقت التوصيل', 'هدية', 'ملاحظات', 'صفحة الطلب', 'وقت التسجيل'
     ]);
+  }
+
+  function fail(reason) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: reason }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 
   var data = {};
   try {
+    if (!e || !e.postData || !e.postData.contents) return fail('no body');
+    if (e.postData.contents.length > 20000) return fail('too large');
     data = JSON.parse(e.postData.contents);
   } catch (err) {
-    data = {};
+    return fail('bad json');
   }
 
-  var items = (data.items || []).map(function (item) {
-    return item.name + ' x' + item.qty;
+  if (!data) return fail('bad data');
+
+  var name = String(data.name || '').trim().slice(0, 80);
+  var phone = String(data.phone || '').replace(/\D/g, '');
+  var address = String(data.address || '').trim().slice(0, 300);
+
+  if (name.length < 3) return fail('bad name');
+  if (!/^[0-9]{11}$/.test(phone)) return fail('bad phone');
+  if (address.length < 5) return fail('bad address');
+  if (!Array.isArray(data.items) || data.items.length === 0 || data.items.length > 30) return fail('bad items');
+
+  var items = data.items.map(function (item) {
+    var itemName = String((item && item.name) || '').slice(0, 60);
+    var qty = parseInt(item && item.qty, 10) || 1;
+    return itemName + ' x' + qty;
   }).join(' | ');
 
   sheet.appendRow([
-    new Date(),
-    data.orderId || '',
-    data.name || '',
-    "'" + (data.phone || ''),
-    data.governorate || '',
-    data.address || '',
+    String(data.orderId || '').slice(0, 40),
+    name,
+    "'" + phone,
+    String(data.governorate || '').slice(0, 60),
+    address,
     items,
-    data.subtotal || 0,
-    data.discount || 0,
-    data.coupon || '',
-    data.delivery || 0,
-    data.total || 0,
-    data.deposit || 0,
-    data.paymentMethod || '',
-    data.deliveryTime || '',
-    data.gift || '',
-    data.notes || '',
-    data.page || ''
+    Number(data.subtotal) || 0,
+    Number(data.discount) || 0,
+    String(data.coupon || '').slice(0, 30),
+    Number(data.delivery) || 0,
+    Number(data.total) || 0,
+    Number(data.deposit) || 0,
+    String(data.paymentMethod || '').slice(0, 60),
+    String(data.deliveryTime || '').slice(0, 60),
+    String(data.gift || '').slice(0, 200),
+    String(data.notes || '').slice(0, 500),
+    String(data.page || '').slice(0, 300),
+    new Date()
   ]);
 
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
+// رقم أول طلب. كل طلب بعده بيزيد واحد.
+var ORDER_START_NUMBER = 1001;
+
+function nextOrderNumber() {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    var props = PropertiesService.getScriptProperties();
+    var last = parseInt(props.getProperty('ORDER_COUNTER') || String(ORDER_START_NUMBER - 1), 10);
+    var next = last + 1;
+    props.setProperty('ORDER_COUNTER', String(next));
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, orderNumber: next }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'busy' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'next') return nextOrderNumber();
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Orders');
   var count = sheet ? Math.max(sheet.getLastRow() - 1, 0) : 0;
   var html = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
@@ -140,12 +184,37 @@ const ORDER_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfy.../exec';
 - اتأكد إن `Who has access` = **Anyone**.
 - جرّب تفتح الرابط في تاب جديد. لو ظهر `Script function not found: doGet` يبقى النشر تمام (السكريبت مش فيه doGet، وده طبيعي).
 
+## 6) أرقام الطلبات
+
+الأرقام متسلسلة وتبدأ بكلمة Mazak: أول طلب `Mazak-1001`، اللي بعده `Mazak-1002`، وهكذا.
+
+- العدّاد محفوظ جوه Apps Script (مش في الشيت)، فلو نقلت الشيت أو غيرت اسمه الرقم بيكمل زي ما هو.
+- عشان تغير رقم البداية: غيّر `ORDER_START_NUMBER` في السكريبت، وامسح العدّاد القديم: من Apps Script، `Project Settings` ← `Script properties` ← امسح `ORDER_COUNTER` ← `Save`. بعدها اعمل `New version`.
+- الموقع بياخد الرقم أول ما العميل يعلّم على مربع تأكيد المقدم. لو العميل قفل الصفحة من غير ما يبعت، الرقم بيتحرق ومش بيرجع. يعني ممكن تلاقي فجوات في الترقيم (1001، 1002، 1004). ده طبيعي ومش مشكلة.
+- لو الشبكة أو مانع الإعلانات منع الطلب، الموقع بيستخدم رقم من التاريخ والوقت زي `Mazak-20261211-141033` بدلًا من المتسلسل، والطلب بيتسجل عادي.
+- عشان تجرب الرقم: افتح الرابط ده في المتصفح:
+
+```
+https://script.google.com/macros/s/AKfy.../exec?action=next
+```
+
+لازم يرجّع حاجة زي `{"ok":true,"orderNumber":1001}`. كل مرة تفتحه الرقم بيزيد واحد، وكل فتحة بتحرق رقم.
+
 ## ملاحظات
 
 - التسجيل بيحصل قبل فتح واتساب، حتى لو العميل قفل واتساب بعد كده.
 - الطلب بيتسجل حتى لو العميل ما بعتش صورة التحويل. عمود «المقدم» بيوضح المبلغ المطلوب تحويله.
 - لو غيّرت الكود في السكريبت، لازم تعمل نسخة جديدة: `Deploy` ← `Manage deployments` ← ✏️ `Edit` ← `Version`: `New version` ← `Deploy`. لو مش عملت كده التغيير مش هيشتغل.
 - لو غيّرت الرابط، لازم تحدّثه في `app.js` كمان.
+
+## الأمان — اقرا ده
+
+- **الرابط مكشوف** لأي حد يفتح الموقع، لأن `app.js` ملف عام. مفيش طريقة تخبيه في موقع ثابت.
+- اللي حد يقدر يعمله: يبعت صفوف وهمية للشيت. اللي **مش** يقدر يعمله: يقرا الشيت، يعدّل صفوف، أو يمسح حاجة.
+- الحماية: الشيت يفضل خاص (مش مشترك)، والسكريبت بيرفض التليفون والاسم والعنوان الغلط.
+- مفيش حد أقصى لعدد الطلبات، فمفيش طلب حقيقي هيتوه في يوم مزدحم.
+- لو الرابط بدأ ياخد سبام: اعمل نشر جديد للسكريبت، والرابط القديم يتقفل من `Manage deployments`.
+- **متعملش** مشاركة الشيت برابط عام، ومتخليش `Web app` بصلاحية الوصول لأكتر من `Anyone` (وهي أقل صلاحية ممكنة).
 
 ## Google Analytics (اختياري)
 
@@ -158,3 +227,5 @@ const ANALYTICS_ID = 'G-XXXXXXXXXX';
 ```
 
 الأحداث اللي بتتسجل: `add_to_cart` (إضافة منتج أو باقة)، `begin_checkout` (فتح السلة)، `submit_order` (إرسال الطلب على واتساب).
+
+عشان `submit_order` يتحسب كتحويل: `Admin` ← `Key events` ← `New key event` ← اكتب `submit_order` ← `Save`.
