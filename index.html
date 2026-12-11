@@ -13,8 +13,31 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260410l">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#141110">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141110'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23d89a5a' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261210q">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Mazak | مذاق",
+    "url": "https://omargablx02.github.io/mazak/",
+    "image": "https://omargablx02.github.io/mazak/photo/honey.jpg",
+    "description": "منتجات طبيعية مختارة: عسل، طحينة، زيت زيتون. اطلب عبر واتساب.",
+    "telephone": "+201128966708",
+    "areaServed": "EG",
+    "currenciesAccepted": "EGP",
+    "makesOffer": [
+      { "@type": "Offer", "price": "250", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "عسل طبيعي 1 كيلو", "image": "https://omargablx02.github.io/mazak/photo/honey.jpg" } },
+      { "@type": "Offer", "price": "150", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "طحينة 1 كيلو", "image": "https://omargablx02.github.io/mazak/photo/tahini.jpg" } },
+      { "@type": "Offer", "price": "500", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "زيت زيتون 1 لتر", "image": "https://omargablx02.github.io/mazak/photo/olive-oil.jpg" } },
+      { "@type": "Offer", "price": "380", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "حبة البركة نصف كيلو", "image": "https://omargablx02.github.io/mazak/photo/blackseed.jpg" } },
+      { "@type": "Offer", "price": "170", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "زبدة الفول السوداني برطمان", "image": "https://omargablx02.github.io/mazak/photo/peanut-butter.jpg" } },
+      { "@type": "Offer", "price": "300", "priceCurrency": "EGP", "itemOffered": { "@type": "Product", "name": "عسل نحل حبة البركة الخام نصف كيلو", "image": "https://omargablx02.github.io/mazak/photo/blackseed-honey.jpg" } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="promo-banner" id="promoBanner" role="status" aria-live="polite">
@@ -24,33 +47,54 @@
     </div>
   </div>
 
-  <header class="hero">
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header-inner">
+      <a class="brand" href="#top" aria-label="مذاق Mazak">
+        <span class="brand-name">مذاق</span>
+        <span class="brand-latin">Mazak</span>
+      </a>
+      <nav class="site-nav" aria-label="روابط سريعة">
+        <a href="#products">المنتجات</a>
+        <a href="#bundles">الباقات</a>
+        <a href="#why-mazak">ليه Mazak</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+      <a class="cart-link" href="#checkout" aria-label="الذهاب للسلة">
+        السلة <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="photo/olive-oil.jpg?v=20261211" alt="" class="hero-bg-img hero-bg-img-single">
+      <div class="hero-bg-overlay"></div>
+    </div>
     <div class="container hero-inner">
-      <div>
-        <p class="eyebrow">طبيعي • مختار بعناية</p>
-        <h1>Mazak</h1>
-        <p class="lead">منتجات طبيعية بطعم تثق فيه — عسل، طحينة، وزيت زيتون.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Mazak / Natural Goods</p>
+        <h1>مذاق أصيل.<br><span class="hero-title-soft">اختيار بعناية.</span></h1>
+        <p class="lead">عسل، طحينة، وزيت زيتون — منتجات طبيعية مختارة بعناية.</p>
         <div class="hero-actions">
           <a class="btn" href="#products">تصفح المنتجات</a>
-          <a class="btn btn-outline" href="#checkout">إتمام الطلب</a>
+          <button type="button" class="btn btn-outline" id="openCheckoutHeroBtn">السلة / إتمام الطلب</button>
         </div>
-        <div class="trust-badges" aria-label="مميزات الطلب">
-          <span class="trust-badge">طلب سهل عبر واتساب</span>
-          <span class="trust-badge">تأكيد بمقدم 20%</span>
-          <span class="trust-badge">ملخص طلب واضح</span>
+        <div class="trust-badges">
+          <span class="trust-badge">🌿 طبيعي 100%</span>
+          <span class="trust-badge">🚚 توصيل لكل المحافظات</span>
+          <span class="trust-badge">💬 تأكيد على واتساب</span>
         </div>
       </div>
       <div class="hero-note">
-        <p class="hero-note-title">طريقة الطلب</p>
+        <p class="hero-note-title">طلب بسيط</p>
         <ol>
-          <li>أضف المنتجات أو الباقة للسلة</li>
-          <li>اكتب بياناتك والعنوان</li>
-          <li>حوّل مقدم 20% (اتصالات كاش أو InstaPay)</li>
-          <li>ابعت الطلب على واتساب</li>
+          <li>اختر المنتج</li>
+          <li>راجع السلة وأكمل بياناتك</li>
+          <li>حوّل المقدم وأرسل الطلب على واتساب</li>
         </ol>
       </div>
     </div>
-  </header>
+  </section>
 
   <main>
     <section class="section container" id="products">
@@ -59,9 +103,6 @@
           <p class="eyebrow">المنتجات</p>
           <h2>اختيارات Mazak</h2>
         </div>
-        <a class="cart-link" href="#checkout" aria-label="الذهاب للسلة">
-          السلة <span class="cart-count" id="cartCount">0</span>
-        </a>
       </div>
 
       <div class="search-bar">
@@ -72,10 +113,17 @@
         </div>
       </div>
 
+      <div class="filter-chips" id="productFilters" role="group" aria-label="فلترة المنتجات">
+        <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true"><span class="filter-label">الكل</span> <span class="filter-count">6</span></button>
+        <button type="button" class="filter-chip" data-filter="honey" aria-pressed="false"><span class="filter-label">عسل</span> <span class="filter-count">2</span></button>
+        <button type="button" class="filter-chip" data-filter="oils" aria-pressed="false"><span class="filter-label">طحينة وزيوت</span> <span class="filter-count">2</span></button>
+        <button type="button" class="filter-chip" data-filter="grains" aria-pressed="false"><span class="filter-label">حبوب</span> <span class="filter-count">2</span></button>
+      </div>
+
       <div class="grid" id="productsGrid">
-        <article class="card product-card" data-id="honey-1kg" data-name="عسل طبيعي" data-unit="1 كيلو" data-price="250" data-stock="in" data-product-key="honey">
-          <button class="product-image product-image-btn" type="button" data-lightbox="photo/honey.jpg" data-lightbox-alt="عسل طبيعي" aria-label="عرض صورة عسل طبيعي">
-            <img src="photo/honey.jpg" alt="عسل طبيعي" loading="lazy" decoding="async">
+        <article class="card product-card" id="product-honey" data-id="honey-1kg" data-name="عسل طبيعي" data-unit="1 كيلو" data-price="250" data-stock="in" data-product-key="honey" data-category="honey">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/honey.jpg?v=20261211" data-lightbox-alt="عسل طبيعي" aria-label="عرض صورة عسل طبيعي">
+            <img src="photo/honey.jpg?v=20261211" alt="عسل طبيعي" loading="lazy" decoding="async">
           </button>
           <div class="card-body">
             <div class="card-top">
@@ -84,7 +132,7 @@
                 <span class="stock-badge in">متاح</span>
               </div>
             </div>
-            <p class="product-desc">عسل طبيعي مختار بعناية.</p>
+            <p class="product-desc">عسل طبيعي صافي (غير مبستر) بطعم أصيل وقوام تقيل — مناسب للتحلية اليومية والمشروبات.</p>
             <label class="variant-label">الحجم
               <select class="variant-select" id="variant-honey">
                 <option value="honey-500g" data-name="عسل طبيعي" data-unit="نصف كيلو" data-price="150">نصف كيلو - 150 جنيه</option>
@@ -104,9 +152,9 @@
           </div>
         </article>
 
-        <article class="card product-card" data-id="tahini-1kg" data-name="طحينة" data-unit="1 كيلو" data-price="150" data-stock="in" data-product-key="tahini">
-          <button class="product-image product-image-btn" type="button" data-lightbox="photo/tahini.jpg" data-lightbox-alt="طحينة" aria-label="عرض صورة طحينة">
-            <img src="photo/tahini.jpg" alt="طحينة" loading="lazy" decoding="async">
+        <article class="card product-card" id="product-tahini" data-id="tahini-1kg" data-name="طحينة" data-unit="1 كيلو" data-price="150" data-stock="in" data-product-key="tahini" data-category="oils">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/tahini.jpg?v=20261211" data-lightbox-alt="طحينة" aria-label="عرض صورة طحينة">
+            <img src="photo/tahini.jpg?v=20261211" alt="طحينة" loading="lazy" decoding="async">
           </button>
           <div class="card-body">
             <div class="card-top">
@@ -115,7 +163,7 @@
                 <span class="stock-badge in">متاح</span>
               </div>
             </div>
-            <p class="product-desc">طحينة بطعم غني وجودة ثابتة.</p>
+            <p class="product-desc">طحينة سمسم بقوام كريمي ناعم وطعم غني — مناسبة للفطار والسلطات والفتة.</p>
             <label class="variant-label">الوزن
               <select class="variant-select" id="variant-tahini">
                 <option value="tahini-500g" data-name="طحينة" data-unit="نصف كيلو" data-price="75">نصف كيلو - 75 جنيه</option>
@@ -135,9 +183,9 @@
           </div>
         </article>
 
-        <article class="card product-card" data-id="olive-oil-1l" data-name="زيت زيتون" data-unit="1 لتر" data-price="500" data-stock="in" data-product-key="olive">
-          <button class="product-image product-image-btn" type="button" data-lightbox="photo/olive-oil.jpg" data-lightbox-alt="زيت زيتون" aria-label="عرض صورة زيت زيتون">
-            <img src="photo/olive-oil.jpg" alt="زيت زيتون" loading="lazy" decoding="async">
+        <article class="card product-card" id="product-olive" data-id="olive-oil-1l" data-name="زيت زيتون" data-unit="1 لتر" data-price="500" data-stock="in" data-product-key="olive" data-category="oils">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/olive-oil.jpg?v=20261211" data-lightbox-alt="زيت زيتون" aria-label="عرض صورة زيت زيتون">
+            <img src="photo/olive-oil.jpg?v=20261211" alt="زيت زيتون" loading="lazy" decoding="async">
           </button>
           <div class="card-body">
             <div class="card-top">
@@ -146,7 +194,7 @@
                 <span class="stock-badge in">متاح</span>
               </div>
             </div>
-            <p class="product-desc">زيت زيتون للاستخدام اليومي.</p>
+            <p class="product-desc">زيت زيتون عصرة أولى على البارد بطعم متوازن — مناسب للسلطات والأكل الصحي والاستخدام اليومي.</p>
             <label class="variant-label">الحجم
               <select class="variant-select" id="variant-olive">
                 <option value="olive-oil-500ml" data-name="زيت زيتون" data-unit="نصف لتر" data-price="250">نصف لتر - 250 جنيه</option>
@@ -163,6 +211,87 @@
               <button type="button" class="btn btn-small add-to-cart" data-add="olive-oil-1l">أضف للسلة</button>
             </div>
             <button type="button" class="link-btn share-product-btn" data-share-product="olive">مشاركة المنتج</button>
+          </div>
+        </article>
+
+        <article class="card product-card" id="product-blackseed" data-id="blackseed-500g" data-name="حبة البركة" data-unit="نصف كيلو" data-price="380" data-stock="in" data-product-key="blackseed" data-category="grains">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/blackseed.jpg?v=20261211" data-lightbox-alt="حبة البركة" aria-label="عرض صورة حبة البركة">
+            <img src="photo/blackseed.jpg?v=20261211" alt="حبة البركة" loading="lazy" decoding="async">
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>حبة البركة</h3>
+              <div class="card-badges">
+                <span class="stock-badge in">متاح</span>
+              </div>
+            </div>
+            <p class="product-desc">حبة بركة سودا مختارة ونضيفة — للعيش والحلاوة والزبادي، أو مغلية مع الماء.</p>
+            <label class="variant-label">الوزن
+              <select class="variant-select" id="variant-blackseed">
+                <option value="blackseed-250g" data-name="حبة البركة" data-unit="ربع كيلو" data-price="200">ربع كيلو - 200 جنيه</option>
+                <option value="blackseed-500g" data-name="حبة البركة" data-unit="نصف كيلو" data-price="380" selected>نصف كيلو - 380 جنيه</option>
+              </select>
+            </label>
+            <p class="price" id="price-blackseed">380 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية حبة البركة">
+                <button type="button" class="qty-btn" data-qty-minus="blackseed-500g" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-blackseed-500g" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="blackseed-500g" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="blackseed-500g">أضف للسلة</button>
+            </div>
+            <button type="button" class="link-btn share-product-btn" data-share-product="blackseed">مشاركة المنتج</button>
+          </div>
+        </article>
+
+        <article class="card product-card" id="product-peanut" data-id="peanut-butter-jar" data-name="زبدة الفول السوداني" data-unit="برطمان" data-price="170" data-stock="in" data-product-key="peanut" data-category="grains">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/peanut-butter.jpg?v=20261211" data-lightbox-alt="زبدة الفول السوداني" aria-label="عرض صورة زبدة الفول السوداني">
+            <img src="photo/peanut-butter.jpg?v=20261211" alt="زبدة الفول السوداني" loading="lazy" decoding="async">
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>زبدة الفول السوداني</h3>
+              <div class="card-badges">
+                <span class="stock-badge in">متاح</span>
+              </div>
+            </div>
+            <p class="product-desc">زبدة فول سوداني ناعمة بطعم غني — للفطار والسندوتشات والحلويات.</p>
+            <p class="price" id="price-peanut">170 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية زبدة الفول السوداني">
+                <button type="button" class="qty-btn" data-qty-minus="peanut-butter-jar" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-peanut-butter-jar" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="peanut-butter-jar" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="peanut-butter-jar">أضف للسلة</button>
+            </div>
+            <button type="button" class="link-btn share-product-btn" data-share-product="peanut">مشاركة المنتج</button>
+          </div>
+        </article>
+
+        <article class="card product-card" id="product-blackseed-honey" data-id="blackseed-honey-500g" data-name="عسل نحل حبة البركة الخام" data-unit="نصف كيلو" data-price="300" data-stock="in" data-product-key="blackseed-honey" data-category="honey">
+          <button class="product-image product-image-btn" type="button" data-lightbox="photo/blackseed-honey.jpg?v=20261211" data-lightbox-alt="عسل نحل حبة البركة الخام" aria-label="عرض صورة عسل نحل حبة البركة">
+            <img src="photo/blackseed-honey.jpg?v=20261211" alt="عسل نحل حبة البركة الخام" loading="lazy" decoding="async">
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>عسل نحل حبة البركة الخام</h3>
+              <div class="card-badges">
+                <span class="stock-badge in">متاح</span>
+              </div>
+            </div>
+            <p class="product-desc">عسل نحل خام مع حبة البركة، من غير تسخين — طعم قوي ومميز للفطار والمشروبات.</p>
+            <p class="price" id="price-blackseed-honey">300 جنيه</p>
+            <div class="product-actions">
+              <div class="qty-control" aria-label="كمية عسل حبة البركة">
+                <button type="button" class="qty-btn" data-qty-minus="blackseed-honey-500g" aria-label="تقليل الكمية">-</button>
+                <input type="number" class="qty-input" id="qty-blackseed-honey-500g" min="1" value="1" inputmode="numeric">
+                <button type="button" class="qty-btn" data-qty-plus="blackseed-honey-500g" aria-label="زيادة الكمية">+</button>
+              </div>
+              <button type="button" class="btn btn-small add-to-cart" data-add="blackseed-honey-500g">أضف للسلة</button>
+            </div>
+            <button type="button" class="link-btn share-product-btn" data-share-product="blackseed-honey">مشاركة المنتج</button>
           </div>
         </article>
       </div>
@@ -184,11 +313,11 @@
             <p class="bundle-tag">باقة</p>
             <h3>باقة فطار بيتي</h3>
             <p class="muted">عسل طبيعي (1 كيلو) + طحينة (1 كيلو)</p>
-            <div class="bundle-price-row">
+            <p class="bundle-price-line">
               <strong class="bundle-price">380 جنيه</strong>
               <span class="bundle-old-price">بدل 400 جنيه</span>
-            </div>
-            <p class="bundle-save" id="bundleSave-breakfast">وفّر 20 جنيه</p>
+              <span class="bundle-save" id="bundleSave-breakfast">وفّر 20 جنيه</span>
+            </p>
             <button type="button" class="btn btn-small add-bundle-btn" data-bundle="breakfast">أضف الباقة للسلة</button>
           </article>
 
@@ -200,11 +329,11 @@
             <p class="bundle-tag">باقة</p>
             <h3>باقة البيت الكامل</h3>
             <p class="muted">عسل (1 كيلو) + طحينة (1 كيلو) + زيت زيتون (1 لتر)</p>
-            <div class="bundle-price-row">
+            <p class="bundle-price-line">
               <strong class="bundle-price">850 جنيه</strong>
               <span class="bundle-old-price">بدل 900 جنيه</span>
-            </div>
-            <p class="bundle-save" id="bundleSave-family">وفّر 50 جنيه</p>
+              <span class="bundle-save" id="bundleSave-family">وفّر 50 جنيه</span>
+            </p>
             <button type="button" class="btn btn-small add-bundle-btn" data-bundle="family">أضف الباقة للسلة</button>
           </article>
         </div>
@@ -240,286 +369,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="checkout">
-      <div class="container checkout-layout">
-        <div class="checkout-main">
-          <div class="section-head">
-            <p class="eyebrow">السلة والطلب</p>
-            <h2>راجع طلبك وكمل البيانات</h2>
-          </div>
-
-          <div class="panel stepper-panel">
-            <ol class="stepper" aria-label="خطوات الطلب">
-              <li class="stepper-step is-active" id="step-cart"><span class="step-num">1</span><span class="step-text">اختار المنتجات</span></li>
-              <li class="stepper-step" id="step-data"><span class="step-num">2</span><span class="step-text">اكتب بياناتك</span></li>
-              <li class="stepper-step" id="step-deposit"><span class="step-num">3</span><span class="step-text">حوّل مقدم 20%</span></li>
-              <li class="stepper-step" id="step-send"><span class="step-num">4</span><span class="step-text">ابعت واتساب</span></li>
-            </ol>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head-inline">
-              <h3 class="panel-title">السلة</h3>
-              <button type="button" class="btn btn-small btn-outline" id="clearCartBtn">تفريغ السلة</button>
-            </div>
-
-            <div id="cartItems" class="cart-items">
-              <p class="muted" id="emptyCartMsg">السلة فارغة. أضف منتجات من الأعلى.</p>
-            </div>
-
-            <div class="cross-sell" id="crossSellBox" style="display:none;"></div>
-
-            <div class="progress-card" id="progressCard">
-              <div class="progress-top">
-                <span id="progressLabel">جاهزية الطلب</span>
-                <strong id="progressValue">0%</strong>
-              </div>
-              <div class="progress-track" aria-hidden="true">
-                <div class="progress-bar" id="progressBar" style="width:0%"></div>
-              </div>
-              <p class="muted small-note" id="progressHint">أضف منتجًا واملأ بياناتك لتجهيز الطلب.</p>
-            </div>
-
-            <div class="summary">
-              <div class="summary-row">
-                <span>إجمالي المنتجات</span>
-                <strong id="subtotalValue">0 جنيه</strong>
-              </div>
-
-              <div class="summary-row discount-row">
-                <label for="couponCode">كود الخصم (اختياري)</label>
-                <div class="coupon-wrap">
-                  <input type="text" id="couponCode" placeholder="مثال: MAZAK10" autocomplete="off">
-                  <button type="button" class="btn btn-small btn-outline" id="applyCouponBtn">تطبيق</button>
-                  <button type="button" class="btn btn-small btn-outline coupon-clear-btn" id="clearCouponBtn" aria-label="مسح الكوبون" title="مسح الكوبون" style="display:none;">×</button>
-                </div>
-              </div>
-              <p class="muted small-note coupon-feedback" id="couponFeedback" aria-live="polite" style="display:none;"></p>
-
-              <div class="summary-row" id="discountRow" style="display:none;">
-                <span>الخصم</span>
-                <strong id="discountValue">0 جنيه</strong>
-              </div>
-
-              <div class="summary-row delivery-row">
-                <label for="deliveryGovernorateSearch">المحافظة</label>
-                <div class="delivery-input-wrap delivery-select-wrap delivery-governorate-wrap">
-                  <input type="search" id="deliveryGovernorateSearch" class="gov-search-input" placeholder="اكتب اسم المحافظة (مثال: اس)" autocomplete="off">
-                  <input type="hidden" id="deliveryAreaValue" value="cairo">
-                  <div id="deliveryGovResults" class="gov-results" role="listbox" aria-label="نتائج المحافظات"></div>
-                  <p class="muted small-note gov-note" id="deliveryGovNote">اكتب اسم المحافظة وسيظهر لك الاقتراحات — اختيار المحافظة يحدد سعر التوصيل تلقائيًا.</p>
-                </div>
-              </div>
-
-              <div class="summary-row delivery-row">
-                <label for="deliveryFee">رسوم التوصيل</label>
-                <div class="delivery-input-wrap">
-                  <input type="number" id="deliveryFee" min="0" step="1" value="50" inputmode="numeric" readonly aria-readonly="true">
-                  <span>جنيه</span>
-                </div>
-              </div>
-              <p class="muted small-note">يتم تحديد رسوم التوصيل تلقائيًا حسب المحافظة.</p>
-
-              <div class="summary-row">
-                <span>الإجمالي</span>
-                <strong id="totalValue">0 جنيه</strong>
-              </div>
-              <div class="summary-row highlight">
-                <span>المقدم المطلوب (20%)</span>
-                <strong id="depositValue">0 جنيه</strong>
-              </div>
-              <div class="summary-row">
-                <span>المتبقي عند الاستلام</span>
-                <strong id="remainingValue">0 جنيه</strong>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        <div class="checkout-side">
-          <div class="section-head">
-            <p class="eyebrow">بيانات الطلب</p>
-            <h2>إتمام الطلب عبر واتساب</h2>
-          </div>
-
-          <form class="panel form" id="checkoutForm" novalidate>
-            <div class="saved-order-bar" id="savedOrderBar" style="display:none;">
-              <span id="savedOrderText">لديك طلب سابق محفوظ.</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-small btn-outline" id="reorderBtn">تكرار آخر طلب</button>
-                <button type="button" class="btn btn-small" id="resendLastOrderBtn">إرسال آخر طلب على واتساب</button>
-              </div>
-            </div>
-
-            <label class="field">
-              <span>الاسم <span class="req">*</span></span>
-              <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="مثال: علي احمد" required>
-            </label>
-
-            <label class="field">
-              <span>رقم التليفون <span class="req">*</span></span>
-              <input type="tel" id="customerPhone" name="customerPhone" autocomplete="tel" inputmode="tel" placeholder="مثال: 01128966708" required>
-            </label>
-
-            <label class="field">
-              <span>العنوان بالتفصيل <span class="req">*</span></span>
-              <textarea id="customerAddress" name="customerAddress" rows="4" placeholder="المحافظة / المنطقة / الشارع / علامة مميزة" required></textarea>
-            </label>
-
-            <div class="field-row">
-              <label class="field">
-                <span>وقت التوصيل المفضل (اختياري)</span>
-                <select id="deliveryTime">
-                  <option value="">أي وقت</option>
-                  <option value="صباحًا (10 ص - 2 م)">صباحًا (10 ص - 2 م)</option>
-                  <option value="مساءً (2 م - 8 م)">مساءً (2 م - 8 م)</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>وقت بديل (اختياري)</span>
-                <input type="text" id="deliveryTimeAlt" placeholder="مثال: بعد 6 مساءً">
-              </label>
-            </div>
-
-            <label class="field checkbox-field">
-              <input type="checkbox" id="isGift">
-              <span>هذا الطلب هدية</span>
-            </label>
-
-            <label class="field" id="giftNoteWrap" style="display:none;">
-              <span>رسالة الهدية (اختياري)</span>
-              <textarea id="giftNote" rows="2" placeholder="اكتب رسالة قصيرة تُرسل مع الهدية"></textarea>
-            </label>
-
-            <label class="field">
-              <span>ملاحظات (اختياري)</span>
-              <textarea id="customerNotes" name="customerNotes" rows="3" placeholder="أي ملاحظة على الطلب"></textarea>
-            </label>
-
-            <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
-
-            <div class="payment-box payment-box-inline">
-              <div class="payment-head payment-head-wrap">
-                <div>
-                  <h3>تأكيد الدفع / تحويل المقدم</h3>
-                  <p class="muted small-note" style="margin:6px 0 0;">اختَر طريقة الدفع، حوّل المقدم، ثم فعّل مربع التأكيد قبل إرسال الطلب.</p>
-                </div>
-              </div>
-
-              <div class="payment-methods" role="radiogroup" aria-label="طريقة دفع المقدم">
-                <label class="payment-method-option">
-                  <input type="radio" name="paymentMethod" value="instapay" id="paymentMethodInstapay">
-                  <span>InstaPay</span>
-                </label>
-                <label class="payment-method-option">
-                  <input type="radio" name="paymentMethod" value="cash" id="paymentMethodCash" checked>
-                  <span>اتصالات كاش</span>
-                </label>
-              </div>
-
-              <div class="payment-panel" id="instapayPanel" style="display:none;">
-                <p class="muted small-note" style="margin:0 0 8px;">عنوان InstaPay (IPA) / رابط الدفع:</p>
-                <p class="payment-number" dir="ltr" id="instapayValue">سيتم إضافة عنوان InstaPay قريبًا</p>
-                <div class="payment-actions">
-                  <button type="button" class="btn btn-small btn-outline" id="copyInstapayBtn">نسخ عنوان InstaPay</button>
-                  <a class="btn btn-small" id="openInstapayBtn" href="#" target="_blank" rel="noopener" style="display:none;">افتح InstaPay</a>
-                </div>
-                <p class="muted small-note" id="copyInstapayFeedback" aria-live="polite"></p>
-              </div>
-
-              <div class="payment-panel" id="cashPanel">
-                <p class="muted small-note" style="margin:0 0 8px;">رقم محفظة اتصالات كاش:</p>
-                <p class="payment-number" dir="ltr" id="cashNumber">01128966708</p>
-                <div class="payment-actions">
-                  <button type="button" class="btn btn-small btn-outline" id="copyCashBtn">نسخ الرقم</button>
-                </div>
-                <p class="muted small-note" id="copyCashFeedback" aria-live="polite"></p>
-              </div>
-
-              <label class="field" id="paymentReferenceWrap" style="margin-top:14px; display:none;">
-                <span>الرقم المرجعي للتحويل (اختياري)</span>
-                <input type="text" id="paymentReference" placeholder="مثال: رقم مرجع الإيصال من InstaPay">
-              </label>
-
-              <label class="field checkbox-field deposit-confirm-field" style="margin-top:14px;">
-                <input type="checkbox" id="depositConfirmed">
-                <span id="depositConfirmText">تم تحويل المقدم (0 جنيه) وسأقوم بإرفاق صورة التحويل في واتساب.</span>
-              </label>
-            </div>
-
-            <div class="form-actions">
-              <button type="button" class="btn btn-outline submit-btn" id="previewOrderBtn">مراجعة الطلب</button>
-              <button type="submit" class="btn submit-btn" id="submitWhatsAppBtn" disabled>إرسال الطلب على واتساب</button>
-            </div>
-            <div class="form-actions secondary-actions">
-              <button type="button" class="btn btn-outline submit-btn" id="printOrderBtn">طباعة ملخص الطلب</button>
-              <button type="button" class="btn btn-outline submit-btn" id="followupBtn">سؤال عن آخر طلب</button>
-            </div>
-            <div class="order-tools">
-              <button type="button" class="btn btn-outline" id="shareCartBtn">مشاركة رابط السلة</button>
-              <button type="button" class="btn btn-outline" id="clearFormBtn">تفريغ البيانات</button>
-              <a class="btn btn-outline" id="formOrderBtn" href="#" target="_blank" rel="noopener" style="display:none;">تأكيد وتسجيل الطلب مباشرة (بدون واتساب)</a>
-              <span class="small-pill" id="shareCartFeedback" aria-live="polite"></span>
-            </div>
-            <p class="muted small-note">بالضغط على الإرسال سيتم فتح واتساب برسالة جاهزة تحتوي تفاصيل طلبك ورقم الطلب.</p>
-            <p class="muted small-note" id="copyOrderFeedback" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="faq">
-      <div class="section-head">
-        <p class="eyebrow">معلومات مهمة</p>
-        <h2>طريقة الطلب والأسئلة الشائعة</h2>
-      </div>
-      <div class="faq-grid">
-        <details class="faq-item" open>
-          <summary>كيف أطلب؟</summary>
-          <p>اختر المنتجات أو الباقة وأضفها للسلة، ثم اكتب الاسم ورقم التليفون والعنوان، واضغط “إرسال الطلب على واتساب”.</p>
-        </details>
-        <details class="faq-item">
-          <summary>كيف يتم تأكيد الطلب؟</summary>
-          <p>يتم تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
-        </details>
-        <details class="faq-item">
-          <summary>كم رسوم التوصيل؟</summary>
-          <p>تُحسب رسوم التوصيل تلقائيًا حسب المحافظة المختارة (تبدأ من 50 جنيه).</p>
-        </details>
-        <details class="faq-item">
-          <summary>هل يمكن تعديل الطلب بعد الإرسال؟</summary>
-          <p>نعم، تواصل معنا على واتساب واذكر رقم الطلب الموجود في الرسالة.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="section alt" id="policies">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">السياسات</p>
-          <h2>معلومات قبل الطلب</h2>
-        </div>
-        <div class="policy-grid">
-          <article class="panel policy-card">
-            <h3>التوصيل</h3>
-            <p>رسوم التوصيل تبدأ من 50 جنيه وقد تختلف حسب المنطقة. يتم تأكيد الموعد والرسوم قبل تنفيذ الطلب.</p>
-          </article>
-          <article class="panel policy-card">
-            <h3>الدفع</h3>
-            <p>يتم تأكيد الطلب بعد تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
-          </article>
-          <article class="panel policy-card">
-            <h3>ملاحظات</h3>
-            <p>لأي تعديل أو استفسار بعد الطلب، تواصل على واتساب واذكر رقم الطلب.</p>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section" id="guarantee">
+    <section class="section alt" id="guarantee">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">ضمان Mazak</p>
@@ -551,6 +401,67 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <div class="section-head">
+        <p class="eyebrow">معلومات مهمة</p>
+        <h2>طريقة الطلب والأسئلة الشائعة</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>كيف أطلب؟</summary>
+          <p>اختر المنتجات أو الباقة وأضفها للسلة، ثم اكتب الاسم ورقم التليفون والعنوان، واضغط “إرسال الطلب على واتساب”.</p>
+        </details>
+        <details class="faq-item">
+          <summary>كيف يتم تأكيد الطلب؟</summary>
+          <p>يتم تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay، ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
+        </details>
+        <details class="faq-item">
+          <summary>كم رسوم التوصيل؟</summary>
+          <p>تُحسب رسوم التوصيل تلقائيًا حسب المحافظة المختارة (تبدأ من 50 جنيه).</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل يمكن تعديل الطلب بعد الإرسال؟</summary>
+          <p>نعم، تواصل معنا على واتساب واذكر رقم الطلب الموجود في الرسالة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>أحافظ على العسل إزاي؟</summary>
+          <p>حطّه في مكان جاف بعيد عن الشمس، واستخدم ملعقة جافة. لو العسل تبلّر وبقى حبيبات، ده طبيعي — حطّ البرطمان في ماء دافئ لحد ما يرجع سايل تاني.</p>
+        </details>
+        <details class="faq-item">
+          <summary>أستخدم الطحينة وزيت الزيتون إزاي؟</summary>
+          <p>قلّب الطحينة كويس قبل الاستخدام، واحفظها في مكان بارد وجاف. زيت الزيتون يتحفظ بعيد عن الضوء والحرارة، ومناسب للسلطات والتغميس.</p>
+        </details>
+        <details class="faq-item">
+          <summary>عندي طلب كبير أو هدية؟</summary>
+          <p>كلّمنا على واتساب قبل الطلب، ونأكد معاك الكمية والتغليف وموعد التوصيل.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section alt" id="policies">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">السياسات</p>
+          <h2>معلومات قبل الطلب</h2>
+        </div>
+        <div class="policy-grid">
+          <article class="panel policy-card">
+            <h3>التوصيل</h3>
+            <p>رسوم التوصيل تبدأ من 50 جنيه وقد تختلف حسب المنطقة. يتم تأكيد الموعد والرسوم قبل تنفيذ الطلب.</p>
+          </article>
+          <article class="panel policy-card">
+            <h3>الدفع</h3>
+            <p>يتم تأكيد الطلب بعد تحويل مقدم 20% من إجمالي الطلب عبر اتصالات كاش (01128966708) أو InstaPay، ثم إرسال صورة التحويل في واتساب للتأكيد.</p>
+          </article>
+          <article class="panel policy-card">
+            <h3>ملاحظات</h3>
+            <p>لأي تعديل أو استفسار بعد الطلب، تواصل على واتساب واذكر رقم الطلب.</p>
+          </article>
+        </div>
+
       </div>
     </section>
 
@@ -604,6 +515,234 @@
     <button type="button" class="mobile-cart-cta" id="mobileCartCta">راجع الطلب</button>
   </div>
 
+  <div class="checkout-drawer" id="checkoutDrawer" aria-hidden="true">
+      <div class="checkout-drawer-backdrop" id="checkoutDrawerBackdrop"></div>
+      <div class="checkout-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="checkout-drawer-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px;">السلة / إتمام الطلب</p>
+            <h2 id="checkoutTitle" style="margin:0;">راجع طلبك وأكمل البيانات</h2>
+          </div>
+          <button type="button" class="lightbox-close modal-close" id="checkoutCloseBtn" aria-label="إغلاق">×</button>
+        </div>
+
+        <div class="shipping-progress" id="shippingProgressBox">
+          <div class="shipping-progress-top">
+            <span id="shippingProgressText">أضف منتجات للسلة لبدء الطلب.</span>
+            <strong id="shippingProgressValue"></strong>
+          </div>
+          <div class="shipping-progress-track"><div class="shipping-progress-bar" id="shippingProgressBar"></div></div>
+        </div>
+
+        <div class="checkout-layout checkout-layout-drawer" id="checkout">
+          <div class="checkout-main">
+            <div class="panel cart-panel">
+              <div class="cart-panel-head">
+                <div>
+                  <p class="eyebrow">السلة</p>
+                  <h3 style="margin:0;">ملخص الطلب</h3>
+                </div>
+                <div class="cart-panel-head-actions">
+                  <button type="button" class="btn btn-small btn-outline btn-danger clear-cart-btn" id="clearCartBtn">تفريغ السلة</button>
+                </div>
+              </div>
+
+              <div id="cartItems" class="cart-items" aria-live="polite">
+                <p class="muted" id="emptyCartMsg">السلة فارغة. أضف منتجات من الأعلى.</p>
+              </div>
+
+              <div id="crossSellBox" class="cross-sell" style="display:none;"></div>
+
+              <div class="summary">
+                <div class="summary-row">
+                  <span>إجمالي المنتجات</span>
+                  <strong id="subtotalValue">0 جنيه</strong>
+                </div>
+
+                <div class="summary-row discount-row">
+                  <label for="couponCode">كود الخصم (اختياري)</label>
+                  <div class="coupon-wrap">
+                    <input type="text" id="couponCode" placeholder="مثال: MAZAK10" autocomplete="off">
+                    <button type="button" class="btn btn-small btn-outline" id="applyCouponBtn">تطبيق</button>
+                    <button type="button" class="btn btn-small btn-outline coupon-clear-btn" id="clearCouponBtn" aria-label="مسح الكوبون" title="مسح الكوبون" style="display:none;">×</button>
+                  </div>
+                </div>
+                <p class="muted small-note coupon-feedback" id="couponFeedback" aria-live="polite" style="display:none;"></p>
+
+                <div class="summary-row" id="discountRow" style="display:none;">
+                  <span>الخصم</span>
+                  <strong id="discountValue">0 جنيه</strong>
+                </div>
+
+                <div class="summary-row delivery-row">
+                  <label for="deliveryGovernorateSearch">المحافظة</label>
+                  <div class="delivery-input-wrap delivery-select-wrap delivery-governorate-wrap">
+                    <input type="search" id="deliveryGovernorateSearch" class="gov-search-input" placeholder="اكتب اسم المحافظة (مثال: اس)" autocomplete="off">
+                    <input type="hidden" id="deliveryAreaValue" value="cairo">
+                    <div id="deliveryGovResults" class="gov-results" role="listbox" aria-label="نتائج المحافظات"></div>
+                    <p class="muted small-note gov-note" id="deliveryGovNote">اكتب اسم المحافظة وسيظهر لك الاقتراحات — اختيار المحافظة يحدد سعر التوصيل تلقائيًا.</p>
+                  </div>
+                </div>
+
+                <div class="summary-row delivery-row">
+                  <label for="deliveryFee">رسوم التوصيل</label>
+                  <div class="delivery-input-wrap">
+                    <input type="number" id="deliveryFee" min="0" step="1" value="50" inputmode="numeric" readonly aria-readonly="true">
+                    <span>جنيه</span>
+                  </div>
+                </div>
+                <p class="muted small-note">يتم تحديد رسوم التوصيل تلقائيًا حسب المحافظة.</p>
+
+                <div class="summary-row">
+                  <span>الإجمالي</span>
+                  <strong id="totalValue">0 جنيه</strong>
+                </div>
+                <div class="summary-row highlight">
+                  <span>المقدم المطلوب (20%)</span>
+                  <strong id="depositValue">0 جنيه</strong>
+                </div>
+                <div class="summary-row">
+                  <span>المتبقي عند الاستلام</span>
+                  <strong id="remainingValue">0 جنيه</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-side">
+            <form class="panel form" id="checkoutForm" novalidate>
+              <div class="saved-order-bar" id="savedOrderBar" style="display:none;">
+                <span id="savedOrderText">لديك طلب سابق محفوظ.</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-small btn-outline" id="reorderBtn">تكرار آخر طلب</button>
+                  <button type="button" class="btn btn-small" id="resendLastOrderBtn">إرسال آخر طلب على واتساب</button>
+                </div>
+              </div>
+
+              <div class="form-top-actions">
+                <button type="button" class="btn btn-small btn-outline btn-danger" id="clearFormBtn">تفريغ البيانات</button>
+              </div>
+
+              <label class="field">
+                <span>الاسم <span class="req">*</span></span>
+                <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="مثال: علي احمد" required>
+              </label>
+
+              <label class="field">
+                <span>رقم التليفون <span class="req">*</span></span>
+                <input type="tel" id="customerPhone" name="customerPhone" autocomplete="tel" inputmode="tel" placeholder="مثال: 01128966708" required>
+              </label>
+
+              <label class="field">
+                <span>العنوان بالتفصيل <span class="req">*</span></span>
+                <textarea id="customerAddress" name="customerAddress" rows="3" placeholder="المحافظة / المنطقة / الشارع / علامة مميزة" required></textarea>
+              </label>
+
+              <details class="optional-details">
+                <summary>+ إضافة ملاحظات أو خيارات إضافية (اختياري)</summary>
+                <div class="optional-details-body">
+                  <div class="field-row">
+                    <label class="field">
+                      <span>وقت التوصيل المفضل (اختياري)</span>
+                      <select id="deliveryTime">
+                        <option value="">أي وقت</option>
+                        <option value="صباحًا (10 ص - 2 م)">صباحًا (10 ص - 2 م)</option>
+                        <option value="مساءً (2 م - 8 م)">مساءً (2 م - 8 م)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>وقت بديل (اختياري)</span>
+                      <input type="text" id="deliveryTimeAlt" placeholder="مثال: بعد 6 مساءً">
+                    </label>
+                  </div>
+
+                  <label class="field checkbox-field">
+                    <input type="checkbox" id="isGift">
+                    <span>هذا الطلب هدية</span>
+                  </label>
+
+                  <label class="field" id="giftNoteWrap" style="display:none;">
+                    <span>رسالة الهدية (اختياري)</span>
+                    <textarea id="giftNote" rows="2" placeholder="اكتب رسالة قصيرة تظهر مع الهدية"></textarea>
+                  </label>
+
+                  <label class="field">
+                    <span>ملاحظات (اختياري)</span>
+                    <textarea id="customerNotes" name="customerNotes" rows="2" placeholder="أي ملاحظة على الطلب"></textarea>
+                  </label>
+                </div>
+              </details>
+
+              <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+              <div class="payment-box payment-box-inline">
+                <div class="payment-head payment-head-wrap">
+                  <div>
+                    <h3>تأكيد الدفع / تحويل المقدم</h3>
+                    <p class="muted small-note" style="margin:6px 0 0;">اختَر طريقة الدفع، حوّل المقدم، ثم فعّل مربع التأكيد قبل إرسال الطلب.</p>
+                  </div>
+                </div>
+
+                <div class="payment-methods" role="radiogroup" aria-label="طريقة دفع المقدم">
+                  <label class="payment-method-option" id="instapayOptionWrap">
+                    <input type="radio" name="paymentMethod" value="instapay" id="paymentMethodInstapay">
+                    <span>InstaPay</span>
+                  </label>
+                  <label class="payment-method-option">
+                    <input type="radio" name="paymentMethod" value="cash" id="paymentMethodCash" checked>
+                    <span>اتصالات كاش</span>
+                  </label>
+                </div>
+
+                <div class="payment-panel" id="instapayPanel" style="display:none;">
+                  <p class="muted small-note" style="margin:0 0 8px;">بيانات InstaPay (IPA أو رابط الدفع):</p>
+                  <p class="payment-number" dir="ltr" id="instapayValue">01128966708</p>
+                  <p class="muted small-note" id="instapayNote" style="margin:8px 0 0;">InstaPay لسه قيد التفعيل. حوّل المقدم على اتصالات كاش <strong dir="ltr">01128966708</strong> مؤقتًا.</p>
+                  <div class="payment-actions">
+                    <button type="button" class="btn btn-small btn-outline" id="copyInstapayBtn">نسخ عنوان InstaPay</button>
+                    <a class="btn btn-small" id="openInstapayBtn" href="#" target="_blank" rel="noopener" style="display:none;">افتح InstaPay</a>
+                  </div>
+                  <p class="muted small-note" id="copyInstapayFeedback" aria-live="polite"></p>
+                </div>
+
+                <div class="payment-panel" id="cashPanel">
+                  <p class="muted small-note" style="margin:0 0 8px;">رقم محفظة اتصالات كاش:</p>
+                  <p class="payment-number" dir="ltr" id="cashNumber">01128966708</p>
+                  <div class="payment-actions">
+                    <button type="button" class="btn btn-small btn-outline" id="copyCashBtn">نسخ الرقم</button>
+                  </div>
+                  <p class="muted small-note" id="copyCashFeedback" aria-live="polite"></p>
+                </div>
+
+                <label class="field" id="paymentReferenceWrap" style="margin-top:14px; display:none;">
+                  <span>الرقم المرجعي للتحويل (اختياري)</span>
+                  <input type="text" id="paymentReference" placeholder="مثال: رقم مرجع الإيصال من InstaPay">
+                </label>
+
+                <label class="field checkbox-field deposit-confirm-field" style="margin-top:14px;">
+                  <input type="checkbox" id="depositConfirmed">
+                  <span id="depositConfirmText">تم تحويل المقدم (0 جنيه) وسأقوم بإرفاق صورة التحويل في واتساب.</span>
+                </label>
+              </div>
+
+              <div class="form-actions form-actions-main">
+                <button type="submit" class="btn submit-btn" id="submitWhatsAppBtn" disabled>إرسال الطلب على واتساب</button>
+                <button type="button" class="btn btn-outline submit-btn" id="previewOrderBtn" disabled>مراجعة الطلب</button>
+                <button type="button" class="btn btn-outline submit-btn" id="shareCartBtn" disabled>مشاركة رابط السلة</button>
+              </div>
+              <div class="secondary-links">
+                <button type="button" class="btn btn-small btn-outline" id="printOrderBtn">طباعة ملخص الطلب</button>
+                <button type="button" class="link-btn" id="followupBtn">سؤال عن آخر طلب</button>
+              </div>
+              <a class="btn btn-outline" id="formOrderBtn" href="#" target="_blank" rel="noopener" style="display:none;">تأكيد وتسجيل الطلب مباشرة (بدون واتساب)</a>
+              <span class="small-pill" id="shareCartFeedback" aria-live="polite"></span>
+              <p class="muted small-note" id="copyOrderFeedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
   <footer class="footer">
     <div class="container footer-inner">
       <p>© 2026 Mazak</p>
@@ -611,7 +750,12 @@
     </div>
   </footer>
 
+  <a class="whatsapp-fab" id="whatsappFab" href="https://wa.me/201128966708?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20Mazak" target="_blank" rel="noopener" aria-label="اسأل عن منتجات Mazak على واتساب">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4c1.45.79 3.08 1.2 4.7 1.2 5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm0 17.9c-1.45 0-2.88-.39-4.12-1.13l-.3-.18-3.06.8.82-3-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.48 3.64-8.12 8.1-8.12 4.47 0 8.1 3.64 8.1 8.12 0 4.47-3.63 8.11-8.1 8.11zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+    <span>اسأل على واتساب</span>
+  </a>
+
   <div class="toast" id="toast" aria-live="polite"></div>
-  <script src="app.js?v=20260410l"></script>
+  <script src="app.js?v=20261210t"></script>
 </body>
 </html>
