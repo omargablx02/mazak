@@ -330,7 +330,8 @@ main, header, footer, .promo-banner, .cart-link, .mobile-cart-bar, .toast { posi
   font-size: 1rem;
 }
 .card-body { padding: 20px; }
-.card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom: 6px; }
+.card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom: 6px; width: 100%; }
+.card-top .card-badges { margin-inline-start: auto; flex-shrink: 0; }
 .card-body h3 { margin: 0; font-size: 1.55rem; line-height: 1.2; }
 .stock-badge {
   display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;
