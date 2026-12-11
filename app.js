@@ -13,7 +13,7 @@
   const ORDER_FORM_URL = ''; // ضع رابط Microsoft Forms هنا عند الجاهزية (اتركه فاضيًا لو مش متاح)
   const BANNER_KEY = 'mazak_promo_banner_closed_v2';
   // Google Analytics 4 — حط معرّف القياس هنا (زي G-XXXXXXXXXX) ويفتح التسجيل لوحده
-  const ANALYTICS_ID = '';
+  const ANALYTICS_ID = 'G-TVL5GVN3LY';
   // رابط Google Apps Script (Web App) لتسجيل كل طلب في Google Sheet
   const ORDER_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbySS1QD7ekU03g09wTDbQ29MYutpnhqoyquCpBKH8QP5No97B7La8ESJlUxn7Oui41D/exec';
 
