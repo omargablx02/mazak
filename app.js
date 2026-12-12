@@ -1280,7 +1280,7 @@
       orderId,
       createdAt: new Date().toISOString(),
       name: data.name,
-      phone: data.phone,
+      phone: String(data.phone || "").replace(/\D/g, ""),
       address: data.address,
       governorate: getDeliveryAreaLabel(),
       items,
