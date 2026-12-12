@@ -48,9 +48,7 @@
       fetch(ORDER_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
     } catch {}
   }
-  const coupons = {
-    MAZAK10: { type: "percent", value: 10, label: "خصم 10%" }
-  };
+  const coupons = {};
   const bundles = {};
   function readProductFromOption(opt, card) {
     return {
@@ -1056,14 +1054,14 @@
         const b = bundles[item.id];
         if (!b)
           return;
-        lines.push(`- ${b.name} × ${item.qty} = ${formatEGP(b.price * item.qty)}`);
+        lines.push(`* ${b.name} × ${item.qty} = ${formatEGP(b.price * item.qty)}`);
         lines.push(`  (${b.itemsLabel})`);
         return;
       }
       const p = productMap.get(item.id);
       if (!p)
         return;
-      lines.push(`- ${p.name} (${p.unit}) × ${item.qty} = ${formatEGP(p.price * item.qty)}`);
+      lines.push(`* ${p.name} (${p.unit}) × ${item.qty} = ${formatEGP(p.price * item.qty)}`);
     });
     lines.push("");
     lines.push(`إجمالي المنتجات: ${formatEGP(t.subtotal)}`);
@@ -1077,10 +1075,8 @@
     lines.push(`الاسم: ${formData.name}`);
     lines.push(`رقم التليفون: ${formData.phone}`);
     lines.push(`العنوان: ${formData.address}`);
-    if (formData.deliveryTime)
-      lines.push(`وقت التوصيل المفضل: ${formData.deliveryTime}`);
-    if (formData.deliveryTimeAlt)
-      lines.push(`وقت بديل: ${formData.deliveryTimeAlt}`);
+    
+
     if (formData.isGift)
       lines.push(`هدية: نعم${formData.giftNote ? ` - رسالة الهدية: ${formData.giftNote}` : ""}`);
     if (formData.notes)
@@ -1110,8 +1106,6 @@
     const notes = document.getElementById("customerNotes").value.trim();
     const isGift = !!isGiftEl.checked;
     const giftNote = giftNoteEl.value.trim();
-    const deliveryTime = deliveryTimeEl ? deliveryTimeEl.value.trim() : "";
-    const deliveryTimeAlt = deliveryTimeAltEl ? deliveryTimeAltEl.value.trim() : "";
     const paymentMethod = getSelectedPaymentMethod();
     const paymentReference = (paymentReferenceEl?.value || "").trim();
     if (cart.length === 0) {
@@ -1162,7 +1156,7 @@
       return null;
     }
     clearError();
-    return { name, phone, address, notes, isGift, giftNote, deliveryTime, deliveryTimeAlt, depositConfirmed: true, paymentMethod, paymentReference };
+    return { name, phone, address, notes, isGift, giftNote, depositConfirmed: true, paymentMethod, paymentReference };
   }
   async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1293,11 +1287,9 @@
       subtotal: t.subtotal,
       discount: t.discount,
       coupon: appliedCoupon || "",
-      delivery: t.delivery,
       total: t.total,
       deposit: t.deposit,
       paymentMethod: getPaymentMethodLabel(getSelectedPaymentMethod()),
-      deliveryTime: data.deliveryTime || "",
       gift: data.isGift ? data.giftNote || "نعم" : "",
       notes: data.notes || "",
       orderMessage: message,
@@ -1345,8 +1337,6 @@
           <div>الاسم: ${escapeHtml(data.name)}</div>
           <div>التليفون: ${escapeHtml(data.phone)}</div>
           <div>العنوان: ${escapeHtml(data.address)}</div>
-          ${data.deliveryTime ? `<div>وقت التوصيل: ${escapeHtml(data.deliveryTime)}</div>` : ""}
-          ${data.deliveryTimeAlt ? `<div>وقت بديل: ${escapeHtml(data.deliveryTimeAlt)}</div>` : ""}
           ${data.isGift ? `<div>هدية: نعم ${data.giftNote ? `- ${escapeHtml(data.giftNote)}` : ""}</div>` : ""}
           ${data.notes ? `<div>ملاحظات: ${escapeHtml(data.notes)}</div>` : ""}
         </div>
@@ -1430,7 +1420,7 @@
         return;
       openWhatsAppForOrder(data, makeOrderId());
     });
-    ["customerName", "customerPhone", "customerAddress", "customerNotes", "giftNote", "deliveryTimeAlt"].forEach((id) => {
+    ["customerName", "customerPhone", "customerAddress", "customerNotes", "giftNote"].forEach((id) => {
       const el = document.getElementById(id);
       if (el)
         el.addEventListener("input", () => {
@@ -1439,12 +1429,6 @@
           updateMobileCta();
         });
     });
-    if (deliveryTimeEl)
-      deliveryTimeEl.addEventListener("change", () => {
-        clearError();
-        updateProgressAndStepper();
-        updateMobileCta();
-      });
     if (depositConfirmedEl)
       depositConfirmedEl.addEventListener("change", () => {
         clearError();
@@ -1573,10 +1557,6 @@
         giftNoteEl.value = "";
       if (giftWrap)
         giftWrap.style.display = "none";
-      if (deliveryTimeEl)
-        deliveryTimeEl.value = "";
-      if (deliveryTimeAltEl)
-        deliveryTimeAltEl.value = "";
       if (govId)
         govId.value = "cairo";
       if (govSearch)
@@ -1684,8 +1664,6 @@
         <div><strong>الاسم:</strong> ${escapeHtml(formData.name)}</div>
         <div><strong>رقم التليفون:</strong> ${escapeHtml(formData.phone)}</div>
         <div><strong>العنوان:</strong> ${escapeHtml(formData.address)}</div>
-        ${formData.deliveryTime ? `<div><strong>وقت التوصيل المفضل:</strong> ${escapeHtml(formData.deliveryTime)}</div>` : ""}
-        ${formData.deliveryTimeAlt ? `<div><strong>وقت بديل:</strong> ${escapeHtml(formData.deliveryTimeAlt)}</div>` : ""}
         ${formData.isGift ? `<div><strong>هدية:</strong> نعم ${formData.giftNote ? `- ${escapeHtml(formData.giftNote)}` : ""}</div>` : ""}
         ${formData.notes ? `<div><strong>ملاحظات:</strong> ${escapeHtml(formData.notes)}</div>` : ""}
       </div>

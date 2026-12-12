@@ -29,8 +29,8 @@ function doPost(e) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow([
       'رقم الأوردر', 'الاسم', 'التليفون', 'المحافظة', 'العنوان',
-      'المنتجات', 'إجمالي المنتجات', 'الخصم', 'الكوبون', 'التوصيل', 'الإجمالي',
-      'المقدم', 'طريقة الدفع', 'وقت التوصيل', 'هدية', 'ملاحظات', 'صفحة الطلب', 'وقت التسجيل'
+      'المنتجات', 'إجمالي المنتجات', 'الخصم', 'الكوبون', 'الإجمالي',
+      'المقدم', 'طريقة الدفع', 'هدية', 'ملاحظات', 'صفحة الطلب', 'وقت التسجيل'
     ]);
   }
 
@@ -75,11 +75,9 @@ function doPost(e) {
     Number(data.subtotal) || 0,
     Number(data.discount) || 0,
     String(data.coupon || '').slice(0, 30),
-    Number(data.delivery) || 0,
     Number(data.total) || 0,
     Number(data.deposit) || 0,
     String(data.paymentMethod || '').slice(0, 60),
-    String(data.deliveryTime || '').slice(0, 60),
     String(data.gift || '').slice(0, 200),
     String(data.notes || '').slice(0, 500),
     String(data.page || '').slice(0, 300),
