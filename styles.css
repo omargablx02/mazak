@@ -2030,6 +2030,15 @@ body:has(.lightbox.open) .whatsapp-fab {
   opacity: 1;
   pointer-events: none;
   inset: 0;
+  background: #141110;
+}
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: url("logo/background-hero.jpg?v=20261213b") center / cover no-repeat;
+  filter: blur(34px) brightness(0.55) saturate(0.9);
+  transform: scale(1.05);
 }
 .hero-bg-img {
   object-fit: cover;
@@ -2039,16 +2048,25 @@ body:has(.lightbox.open) .whatsapp-fab {
   min-height: 100%;
 }
 .hero-bg-img-single {
-  object-position: center 45%;
+  object-fit: cover;
+  object-position: center center;
+  background: transparent;
+  filter: saturate(0.92) contrast(1.03) brightness(0.86);
+}
+
+@media (max-width: 900px) {
+  .hero-bg-img-single {
+    object-position: center 45%;
+  }
 }
 .hero-bg-overlay {
   position: absolute;
   background: linear-gradient(
-    90deg,
-    #0e0c0bdb 0%,
-    #0e0c0b9e 38%,
-    #0e0c0b47 72%,
-    #0e0c0b8c 100%
+    270deg,
+    #0e0c0bd2 0%,
+    #0e0c0ba0 34%,
+    #0e0c0b40 68%,
+    #0e0c0b8a 100%
   );
   inset: 0;
 }
@@ -2115,40 +2133,17 @@ body:has(.lightbox.open) .whatsapp-fab {
   align-items: start;
   gap: 18px;
 }
+.empty-cart {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 4px 0;
+}
+.empty-cart .muted {
+  margin: 0;
+}
 body.drawer-open {
   overflow: hidden;
-}
-.shipping-progress {
-  background: #1d1916;
-  border: 1px solid #3a332d;
-  border-radius: 12px;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-}
-.shipping-progress-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-size: 0.95rem;
-}
-.shipping-progress-top span {
-  color: var(--muted);
-}
-.shipping-progress-track {
-  overflow: hidden;
-  background: #120f0e;
-  border: 1px solid #332c28;
-  border-radius: 999px;
-  height: 10px;
-}
-.shipping-progress-bar {
-  background: linear-gradient(90deg, #b86f3a, #e3a46a);
-  border-radius: 999px;
-  width: 0%;
-  height: 100%;
-  transition: width 0.25s;
 }
 .optional-details {
   background: #1b1715;
@@ -2547,4 +2542,27 @@ body.drawer-open {
 #formOrderBtn,
 .carousel-btn[style*="display: none"] {
   display: none !important;
+}
+@media (max-width: 900px) {
+  .hero {
+    display: block;
+  }
+  .hero-bg {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .hero-bg::before {
+    display: none;
+  }
+  .hero-bg-img.hero-bg-img-single {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .hero-bg-overlay {
+    display: none;
+  }
 }

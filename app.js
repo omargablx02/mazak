@@ -51,11 +51,17 @@
   const coupons = {};
   const bundles = {};
   function readProductFromOption(opt, card) {
+    const imageList = (opt.dataset.images || "")
+      .split(",")
+      .map((src) => src.trim())
+      .filter(Boolean);
     return {
       id: opt.value,
       name: opt.dataset.name || card.dataset.name,
       unit: opt.dataset.unit || card.dataset.unit,
       price: Number(opt.dataset.price || card.dataset.price),
+      image: opt.dataset.image || imageList[0] || "",
+      images: imageList,
       stock: (card.dataset.stock || "in").toLowerCase()
     };
   }
@@ -439,32 +445,6 @@
         closeCheckoutDrawer();
     });
   }
-  function updateShippingProgress() {
-    const t = getTotals();
-    const textEl = document.getElementById("shippingProgressText");
-    const valueEl = document.getElementById("shippingProgressValue");
-    const barEl = document.getElementById("shippingProgressBar");
-    if (!textEl || !barEl)
-      return;
-    const target = 800;
-    const subtotal = t.subtotal;
-    const remaining = Math.max(0, Math.round((target - subtotal) * 100) / 100);
-    const pct = target > 0 ? Math.max(0, Math.min(100, subtotal / target * 100)) : 0;
-    barEl.style.width = pct + "%";
-    if (subtotal <= 0) {
-      textEl.textContent = "أضف منتجات للسلة لبدء الطلب.";
-      if (valueEl)
-        valueEl.textContent = "";
-    } else if (remaining > 0) {
-      textEl.textContent = `أضف منتجات بـ ${formatEGP(remaining)} ووصل لسلة ${formatEGP(target)}.`;
-      if (valueEl)
-        valueEl.textContent = `${Math.round(pct)}%`;
-    } else {
-      textEl.textContent = `ممتاز! سلتك وصلت لـ ${formatEGP(subtotal)} — تقدر تكمل الطلب الآن.`;
-      if (valueEl)
-        valueEl.textContent = "✓";
-    }
-  }
   function updateMobileCta() {
     const label = document.getElementById("mobileCartLabel");
     const cta = document.getElementById("mobileCartCta");
@@ -624,7 +604,7 @@
     cartCountEl.textContent = String(count);
     mobileCartCountEl.textContent = String(count);
     if (cart.length === 0) {
-      cartItemsEl.innerHTML = '<p class="muted" id="emptyCartMsg">السلة فارغة. أضف منتجات من الأعلى.</p>';
+      cartItemsEl.innerHTML = '<div class="empty-cart"><p class="muted">السلة فارغة.</p><button type="button" class="btn btn-small" data-action="browse">تصفح المنتجات</button></div>';
     } else {
       cartItemsEl.innerHTML = cart.map((item) => {
         const key = cartKey(item);
@@ -698,7 +678,6 @@
     renderCrossSell();
     renderSavedOrderBar();
     updateProgressAndStepper();
-    updateShippingProgress();
     updateMobileCta();
   }
   function renderCrossSell() {
@@ -732,6 +711,37 @@
       savedOrderBar.style.display = "none";
     }
   }
+  const cardSlideTimers = new WeakMap();
+  const CARD_SLIDE_INTERVAL = 3000;
+  function startCardImageSlides(card, images) {
+    const img = card.querySelector(".product-image img");
+    const lightboxBtn = card.querySelector("[data-lightbox]");
+    const running = cardSlideTimers.get(card);
+    if (running) {
+      clearInterval(running);
+      cardSlideTimers.delete(card);
+    }
+    if (!img || !images.length)
+      return;
+    img.src = images[0];
+    if (lightboxBtn)
+      lightboxBtn.dataset.lightbox = images[0];
+    if (images.length < 2)
+      return;
+    let index = 0;
+    const timer = setInterval(() => {
+      if (!card.isConnected) {
+        clearInterval(timer);
+        cardSlideTimers.delete(card);
+        return;
+      }
+      index = (index + 1) % images.length;
+      img.src = images[index];
+      if (lightboxBtn)
+        lightboxBtn.dataset.lightbox = images[index];
+    }, CARD_SLIDE_INTERVAL);
+    cardSlideTimers.set(card, timer);
+  }
   function bindProductControls() {
     document.querySelectorAll(".product-card").forEach((card) => {
       const select = card.querySelector(".variant-select");
@@ -753,6 +763,7 @@
           priceEl.textContent = formatEGP(p.price);
         if (addBtn)
           addBtn.dataset.add = p.id;
+        startCardImageSlides(card, p.images && p.images.length ? p.images : (p.image ? [p.image] : []));
       }
       if (select) {
         select.addEventListener("change", syncVariant);
@@ -798,6 +809,13 @@
         return;
       const key = btn.getAttribute("data-key");
       const action = btn.getAttribute("data-action");
+      if (action === "browse") {
+        closeCheckoutDrawer();
+        setTimeout(() => {
+          document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+        return;
+      }
       if (!key)
         return;
       if (action === "increase")
